@@ -53,12 +53,6 @@ body {
   margin-bottom: 1.5rem;
 }
 
-.skills-group h3 {
-  margin: 0 0 0.75rem;
-  font-size: 1rem;
-  opacity: 0.8;
-}
-
 .skills-badges {
   display: flex;
   flex-wrap: wrap;
@@ -72,4 +66,16 @@ body {
   display: block;
   height: 28px;
   width: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

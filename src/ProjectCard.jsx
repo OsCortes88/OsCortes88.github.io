@@ -30,12 +30,12 @@ export default function ProjectCard({ title, description, link, image, date }) {
             <img
               src="/img/icons/github.svg"
               className="invert brightness-0"
-              alt="github logo"
+              alt=""
               width={25}
               height={25}
             />
           )}
-          <h2>{title}</h2>
+          <h3>{title}</h3>
         </Link>
         <p className="uppercase text-gray-400 text-center">{date}</p>
       </div>
@@ -54,6 +54,7 @@ export default function ProjectCard({ title, description, link, image, date }) {
         <Link
           to={link}
           {...linkProps}
+          aria-label={`View Project: ${title}${isExternal ? " on GitHub (opens in a new tab)" : ""}`}
           className="flex gap-2 px-6 py-3 rounded-lg text-white font-semibold bg-(--brand-purple) hover:bg-[#6d2ad8] transition-all duration-300 shadow-md hover:shadow-lg"
         >
           View Project

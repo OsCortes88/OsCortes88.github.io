@@ -1,4 +1,10 @@
-import { BrowserRouter as Router, Routes, Route, NavLink } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Link,
+  NavLink,
+} from "react-router-dom";
 import Home from "./Home";
 import Projects from "./Projects";
 import Trackly from "./projects/Trackly";
@@ -10,9 +16,22 @@ import ScrollToTop from "./ScrollToTop";
 function App() {
   return (
     <Router>
+      <a
+        href="#content"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:text-black focus:p-3"
+      >
+        Skip to content
+      </a>
+
       {/* Shared Navigation Bar */}
       <nav className="pl-4 pr-8 md:pl-12 md:pr-18 py-5 bg-black border-b border-b-zinc-700 text-white flex items-center justify-between">
-        <img className="object-cover h-10" src="/img/icons/initials.png" />
+        <Link to="/">
+          <img
+            className="object-cover h-10"
+            src="/img/icons/initials.png"
+            alt="Oswaldo Cortes-Tinoco, home"
+          />
+        </Link>
 
         <div className="flex gap-6">
           <NavLink
@@ -40,7 +59,7 @@ function App() {
       </nav>
 
       {/* Page Routing */}
-      <div className="">
+      <div id="content" tabIndex={-1} className="outline-none">
         <ScrollToTop />
         <PageTitle />
         <Routes>

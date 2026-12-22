@@ -96,7 +96,7 @@ export const projects = {
 const scrollToSelection = (id) => {
   document
     .getElementById(id)
-    .scrollIntoView({ behavior: "smooth", block: "start" });
+    .scrollIntoView({ block: "start" }); // html has scroll-smooth
 };
 
 export default function Projects() {
@@ -113,46 +113,34 @@ export default function Projects() {
               </h1>
 
               <div className="flex flex-wrap justify-center gap-3 text-white">
-                <a
-                  href="#/projects"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSelection("node");
-                  }}
-                  className="bg-blue-500/50 px-6 py-3 rounded hover:bg-blue-600 hover:scale-105 transition"
+                <button
+                  type="button"
+                  onClick={() => scrollToSelection("node")}
+                  className="cursor-pointer bg-blue-500/50 px-6 py-3 rounded hover:bg-blue-600 hover:scale-105 transition"
                 >
                   Node.js
-                </a>
-                <a
-                  href="#/projects"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSelection("c");
-                  }}
-                  className="bg-blue-500/50 px-6 py-3 rounded hover:bg-blue-600 hover:scale-105 transition"
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToSelection("c")}
+                  className="cursor-pointer bg-blue-500/50 px-6 py-3 rounded hover:bg-blue-600 hover:scale-105 transition"
                 >
                   C++ & Python
-                </a>
-                <a
-                  href="#/projects"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSelection("html");
-                  }}
-                  className="bg-blue-500/50 px-6 py-3 rounded hover:bg-blue-600 hover:scale-105 transition"
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToSelection("html")}
+                  className="cursor-pointer bg-blue-500/50 px-6 py-3 rounded hover:bg-blue-600 hover:scale-105 transition"
                 >
                   HTML & JS
-                </a>
-                <a
-                  href="#/projects"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSelection("java");
-                  }}
-                  className="bg-blue-500/50 px-6 py-3 rounded hover:bg-blue-600 hover:scale-105 transition"
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToSelection("java")}
+                  className="cursor-pointer bg-blue-500/50 px-6 py-3 rounded hover:bg-blue-600 hover:scale-105 transition"
                 >
                   Java
-                </a>
+                </button>
               </div>
             </div>
           </Reveal>

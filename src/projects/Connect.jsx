@@ -1,4 +1,3 @@
-import React from "react";
 import Footer from "../Footer";
 import {
   AlertTriangle,
@@ -13,7 +12,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import Reveal, { SLIDE_FROM } from "../Reveal";
-import { badgeUrl, groups } from "../Skills";
+import { TechBadges } from "../Skills";
 
 export default function Connect() {
   return (
@@ -37,71 +36,17 @@ export default function Connect() {
               activities. Sometimes these tie to the day’s subject, and
               sometimes they’re just a way to get to know members better.
             </p>
-            <div className="flex flex-row flex-wrap gap-5">
-              <label>
-                <img
-                  src={badgeUrl(groups[1].badges[0])}
-                  alt={groups[1].badges[0].name}
-                  height={28}
-                  loading="lazy"
-                  className="block h-7 w-auto"
-                />
-              </label>
-              <label>
-                <img
-                  src={badgeUrl(groups[1].badges[1])}
-                  alt={groups[0].badges[1].name}
-                  height={28}
-                  loading="lazy"
-                  className="block h-7 w-auto"
-                />
-              </label>
-              <label>
-                <img
-                  src={badgeUrl(groups[1].badges[2])}
-                  alt={groups[1].badges[3].name}
-                  height={28}
-                  loading="lazy"
-                  className="block h-7 w-auto"
-                />
-              </label>
-              <label>
-                <img
-                  src={badgeUrl(groups[0].badges[1])}
-                  alt={groups[0].badges[1].name}
-                  height={28}
-                  loading="lazy"
-                  className="block h-7 w-auto"
-                />
-              </label>
-              <label>
-                <img
-                  src={badgeUrl(groups[1].badges[3])}
-                  alt={groups[1].badges[3].name}
-                  height={28}
-                  loading="lazy"
-                  className="block h-7 w-auto"
-                />
-              </label>
-              <label>
-                <img
-                  src={badgeUrl(groups[1].badges[5])}
-                  alt={groups[1].badges[3].name}
-                  height={28}
-                  loading="lazy"
-                  className="block h-7 w-auto"
-                />
-              </label>
-              <label>
-                <img
-                  src={badgeUrl(groups[4].badges[3])}
-                  alt={groups[4].badges[3].name}
-                  height={28}
-                  loading="lazy"
-                  className="block h-7 w-auto"
-                />
-              </label>
-            </div>
+            <TechBadges
+              names={[
+                "React",
+                "shadcn/ui",
+                "Tailwind CSS",
+                "TypeScript",
+                "HTML5",
+                "Vite.js",
+                "Cloudflare Workers",
+              ]}
+            />
           </div>
         </Reveal>
 
@@ -109,7 +54,7 @@ export default function Connect() {
           <div className="video-container overflow-hidden rounded-2xl">
             <iframe
               src="https://www.youtube.com/embed/bFzD2TDcFJk"
-              title="YouTube video player"
+              title="Connect demo video"
               className="w-full aspect-video"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen

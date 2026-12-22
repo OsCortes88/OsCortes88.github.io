@@ -19,6 +19,7 @@ export default function Home() {
             <div className="flex flex-col gap-5 relative z-10 p-8 justify-center items-center text-white">
               <img
                 src="/img/profile.JPG"
+                alt="Oswaldo Cortes-Tinoco"
                 className="rounded-full h-45 w-auto"
               />
               <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center">
@@ -79,7 +80,7 @@ export default function Home() {
 
         <Reveal>
           <section
-            id="Featured Projects"
+            id="featured-projects"
             className="flex flex-col items-center justify-center mb-8 w-full"
           >
             <div className="flex flex-col md:flex-row gap-10 w-full">
@@ -111,7 +112,7 @@ export default function Home() {
 
         <Reveal className="w-full" direction={SLIDE_FROM.right}>
           <section
-            id="Skills"
+            id="skills"
             className="flex flex-col items-center justify-center w-full"
           >
             <Skills />
@@ -129,16 +130,17 @@ export default function Home() {
 
         <Reveal className="w-full" direction={SLIDE_FROM.right}>
           <section
-            id="Skills"
+            id="experience"
             className="flex flex-col gap-8 items-center justify-center w-full"
           >
             <div className="flex p-5 items-center bg-(--brand-charcoal) rounded-2xl border border-zinc-700 gap-5">
               <img
                 src="/img/icons/digital-nest-inc-logo.jpg"
+                alt=""
                 className="rounded-2xl h-15 w-15"
               />
               <div className="flex flex-col">
-                <h2 className="text-2xl">BizzNEST</h2>
+                <h3 className="text-2xl">BizzNEST</h3>
                 <p className="text-sm sm:text-base">September 2026 - Present</p>
               </div>
             </div>
@@ -146,10 +148,11 @@ export default function Home() {
             <div className="flex p-5 items-center bg-(--brand-charcoal) rounded-2xl border border-zinc-700 gap-5">
               <img
                 src="/img/icons/uber.png"
+                alt=""
                 className="rounded-2xl h-15 w-15"
               />
               <div className="flex flex-col">
-                <h2 className="text-2xl">Uber</h2>
+                <h3 className="text-2xl">Uber</h3>
                 <p className="text-sm sm:text-base">May 2023 - August 2023</p>
               </div>
             </div>

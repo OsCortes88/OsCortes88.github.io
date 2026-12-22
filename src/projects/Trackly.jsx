@@ -1,4 +1,3 @@
-import React from "react";
 import Footer from "../Footer";
 import {
   AlertTriangle,
@@ -11,7 +10,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import Reveal, { SLIDE_FROM } from "../Reveal";
-import { badgeUrl, groups } from "../Skills";
+import { TechBadges } from "../Skills";
 
 export default function Trackly() {
   return (
@@ -32,53 +31,15 @@ export default function Trackly() {
               computers, cameras, monitors, and more throughout their 5 centers in
               California.
             </p>
-            <div className="flex flex-row flex-wrap gap-5">
-              <label>
-                <img
-                  src={badgeUrl(groups[1].badges[0])}
-                  alt={groups[1].badges[0].name}
-                  height={28}
-                  loading="lazy"
-                  className="block h-7 w-auto"
-                />
-              </label>
-              <label>
-                <img
-                  src={badgeUrl(groups[1].badges[2])}
-                  alt={groups[1].badges[0].name}
-                  height={28}
-                  loading="lazy"
-                  className="block h-7 w-auto"
-                />
-              </label>
-              <label>
-                <img
-                  src={badgeUrl(groups[0].badges[1])}
-                  alt={groups[0].badges[1].name}
-                  height={28}
-                  loading="lazy"
-                  className="block h-7 w-auto"
-                />
-              </label>
-              <label>
-                <img
-                  src={badgeUrl(groups[1].badges[3])}
-                  alt={groups[1].badges[3].name}
-                  height={28}
-                  loading="lazy"
-                  className="block h-7 w-auto"
-                />
-              </label>
-              <label>
-                <img
-                  src={badgeUrl(groups[1].badges[6])}
-                  alt={groups[1].badges[3].name}
-                  height={28}
-                  loading="lazy"
-                  className="block h-7 w-auto"
-                />
-              </label>
-            </div>
+            <TechBadges
+              names={[
+                "React",
+                "Tailwind CSS",
+                "TypeScript",
+                "HTML5",
+                "Papa Parse",
+              ]}
+            />
           </div>
         </Reveal>
 
@@ -86,7 +47,7 @@ export default function Trackly() {
           <div className="video-container overflow-hidden rounded-2xl">
             <iframe
               src="https://www.youtube.com/embed/bCG3AJD3yKo"
-              title="YouTube video player"
+              title="Trackly demo video"
               className="w-full aspect-video"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
