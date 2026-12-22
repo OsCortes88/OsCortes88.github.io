@@ -1,10 +1,14 @@
 import { ExternalLink, MapPin } from "lucide-react";
-import Footer from "./Footer";
-import ProjectCard from "./ProjectCard";
-import { projects } from "./Projects";
-import Reveal, { SLIDE_FROM } from "./Reveal";
-import SectionHeading from "./SectionHeader";
-import Skills from "./Skills";
+import { Link } from "react-router-dom";
+import ExperienceCard from "../components/ExperienceCard";
+import Footer from "../components/Footer";
+import ProjectCard from "../components/ProjectCard";
+import Reveal from "../components/Reveal";
+import SectionHeading from "../components/SectionHeader";
+import Skills from "../components/Skills";
+import { experience } from "../data/experience";
+import { featuredProjects } from "../data/projects";
+import { SLIDE_FROM } from "../data/slideDirections";
 
 export default function Home() {
   return (
@@ -12,16 +16,17 @@ export default function Home() {
       {/* Page Banner */}
 
       <header>
-        <div className="flex flex=col justify-center items-center relative bg-[url('/img/backgrounds/blue2.jpg')] bg-cover bg-center min-h-[60vh] md:min-h-[75vh] w-full">
+        <div className="flex flex-col justify-center items-center relative bg-[url('/img/backgrounds/blue2.jpg')] bg-cover bg-center min-h-[60vh] md:min-h-[75vh] w-full">
           <div className="absolute inset-0 bg-black/40"></div>
           <Reveal direction={SLIDE_FROM.right}>
             <div className="flex flex-col gap-5 relative z-10 p-8 justify-center items-center text-white">
               <img
                 src="/img/profile.JPG"
+                alt="Oswaldo Cortes-Tinoco"
                 className="rounded-full h-45 w-auto"
               />
               <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center">
-                Oswaldo Cortes-TInoco
+                Oswaldo Cortes-Tinoco
               </h1>
               <p className="text-sm sm:text-base">Software Engineer</p>
               <div className="flex">
@@ -68,39 +73,25 @@ export default function Home() {
           >
             Featured Projects
           </SectionHeading>
-          <a
-            href="https://oscortes88.github.io/#/projects"
+          <Link
+            to="/projects"
             className="flex tm-home-box-2-link gap-2 justify-center items-center my-8"
           >
             View Projects
-            <ExternalLink />
-          </a>
+          </Link>
         </Reveal>
 
         <Reveal>
           <section
-            id="Featured Projects"
-            className="flex flex-col items-center justify-center mb-8 w-full"
+            id="featured-projects"
+            className="mb-8 md:-mx-14 lg:-mx-10"
           >
-            <div className="flex flex-col md:flex-row gap-10 w-full">
-              <Reveal direction={SLIDE_FROM.right}>
-                <ProjectCard
-                  title={projects.node[0].title}
-                  description={projects.node[0].description}
-                  link={projects.node[0].link}
-                  image={projects.node[0].image}
-                  date={projects.node[0].date}
-                />
-              </Reveal>
-              <Reveal direction={SLIDE_FROM.right}>
-                <ProjectCard
-                  title={projects.node[1].title}
-                  description={projects.node[1].description}
-                  link={projects.node[1].link}
-                  image={projects.node[1].image}
-                  date={projects.node[1].date}
-                />
-              </Reveal>
+            <div className="flex flex-col items-center md:flex-row md:flex-wrap md:items-stretch md:justify-center gap-10">
+              {featuredProjects.map((project) => (
+                <Reveal key={project.title} direction={SLIDE_FROM.right}>
+                  <ProjectCard {...project} />
+                </Reveal>
+              ))}
             </div>
           </section>
         </Reveal>
@@ -111,7 +102,7 @@ export default function Home() {
 
         <Reveal className="w-full" direction={SLIDE_FROM.right}>
           <section
-            id="Skills"
+            id="skills"
             className="flex flex-col items-center justify-center w-full"
           >
             <Skills />
@@ -129,30 +120,12 @@ export default function Home() {
 
         <Reveal className="w-full" direction={SLIDE_FROM.right}>
           <section
-            id="Skills"
+            id="experience"
             className="flex flex-col gap-8 items-center justify-center w-full"
           >
-            <div className="flex p-5 items-center bg-(--brand-charcoal) rounded-2xl border border-zinc-700 gap-5">
-              <img
-                src="/img/icons/digital-nest-inc-logo.jpg"
-                className="rounded-2xl h-15 w-15"
-              />
-              <div className="flex flex-col">
-                <h2 className="text-2xl">BizzNEST</h2>
-                <p className="text-sm sm:text-base">September 2026 - Present</p>
-              </div>
-            </div>
-
-            <div className="flex p-5 items-center bg-(--brand-charcoal) rounded-2xl border border-zinc-700 gap-5">
-              <img
-                src="/img/icons/uber.png"
-                className="rounded-2xl h-15 w-15"
-              />
-              <div className="flex flex-col">
-                <h2 className="text-2xl">Uber</h2>
-                <p className="text-sm sm:text-base">May 2023 - August 2023</p>
-              </div>
-            </div>
+            {experience.map((job) => (
+              <ExperienceCard key={job.company} {...job} />
+            ))}
             <a
               href="https://docs.google.com/document/d/1ot_hIcSndYVe4vVYqQdZgg8NTJPuTOY_PhlAhl9MUIo/edit?usp=sharing"
               target="_blank"

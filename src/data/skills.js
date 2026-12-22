@@ -1,9 +1,5 @@
-import Reveal, { SLIDE_FROM } from "./Reveal";
-
-export const badgeUrl = ({ name, logo, logoColor, labelColor }) =>
-  `https://img.shields.io/badge/-${encodeURIComponent(name.replace(/-/g, "--"))}-1a1b27` +
-  `?style=flat&logo=${logo}&logoColor=${logoColor}&labelColor=${labelColor}`;
-
+// Skill badges shown on Home, grouped by section. Project pages reuse them by
+// name through <TechBadges />.
 export const groups = [
   {
     title: "Languages",
@@ -139,36 +135,3 @@ export const groups = [
     ],
   },
 ];
-
-export default function Skills() {
-  return (
-    <div className="w-full max-w-4xl mx-auto flex flex-col gap-6 md:gap-8">
-      {groups.map((group) => (
-        <div
-          key={group.title}
-          className="flex flex-col items-center gap-3 md:flex-row md:items-center md:gap-0 skills-group"
-        >
-          <div className="w-full md:w-1/3 text-center md:text-left md:ml-30">
-            <h2 className="text-xl md:text-2xl">{group.title}:</h2>
-          </div>
-
-          <div className="w-full md:w-3/4 flex flex-wrap justify-center md:justify-start gap-5">
-            {group.badges.map((badge) => (
-              <Reveal direction={SLIDE_FROM.right}>
-                <label key={badge.name}>
-                  <img
-                    src={badgeUrl(badge)}
-                    alt={badge.name}
-                    height={28}
-                    loading="lazy"
-                    className="block h-7 w-auto"
-                  />
-                </label>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
