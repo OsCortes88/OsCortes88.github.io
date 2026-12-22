@@ -6,7 +6,7 @@ export default function Footer() {
       <Reveal>
         <div className="flex flex-col items-center gap-10">
           <h2 className="text-3xl sm:text-4xl">Let's Connect!</h2>
-          <div className="flex flex-col sm:flex-row gap-10">
+          <div className="flex flex-col md:flex-row gap-10">
             {/* Contacts */}
             <div className="flex flex-col gap-4 items-center">
               <h3 className="text-2xl sm:text-3xl">Contacts</h3>
