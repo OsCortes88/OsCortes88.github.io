@@ -7,7 +7,7 @@ import Reveal from "../components/Reveal";
 import SectionHeading from "../components/SectionHeader";
 import Skills from "../components/Skills";
 import { experience } from "../data/experience";
-import { projects } from "../data/projects";
+import { featuredProjects } from "../data/projects";
 import { SLIDE_FROM } from "../data/slideDirections";
 
 export default function Home() {
@@ -87,24 +87,11 @@ export default function Home() {
             className="flex flex-col items-center justify-center mb-8 w-full"
           >
             <div className="flex flex-col md:flex-row gap-10 w-full">
-              <Reveal direction={SLIDE_FROM.right}>
-                <ProjectCard
-                  title={projects.node[0].title}
-                  description={projects.node[0].description}
-                  link={projects.node[0].link}
-                  image={projects.node[0].image}
-                  date={projects.node[0].date}
-                />
-              </Reveal>
-              <Reveal direction={SLIDE_FROM.right}>
-                <ProjectCard
-                  title={projects.node[1].title}
-                  description={projects.node[1].description}
-                  link={projects.node[1].link}
-                  image={projects.node[1].image}
-                  date={projects.node[1].date}
-                />
-              </Reveal>
+              {featuredProjects.map((project) => (
+                <Reveal key={project.title} direction={SLIDE_FROM.right}>
+                  <ProjectCard {...project} />
+                </Reveal>
+              ))}
             </div>
           </section>
         </Reveal>

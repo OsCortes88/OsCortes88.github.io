@@ -1,9 +1,11 @@
 // Cards shown on Home and Projects. For a case study page, also add an entry
 // to projectDeepDives.js.
+// "featured: true" also shows the card on Home.
 export const projects = {
   node: [
     {
       title: "Connect",
+      featured: true,
       description:
         "One challenge instructors often face is capturing students' attention at the start of class. Without engagement, even the best lesson can struggle to make an impact. Yet creating meaningful icebreakers or introductory activities takes valuable planning time.\n\nConnect is an AI-powered web application that helps instructors quickly generate engaging class activities designed to build connections with students and smoothly introduce lesson content. By reducing prep time and providing relevant, tailored activities, Connect helps educators create a more engaging start to every class.",
       link: "/projects/connect",
@@ -12,6 +14,7 @@ export const projects = {
     },
     {
       title: "Trackly",
+      featured: true,
       description:
         "Through the Digital NEST WIT Pathway course, I had the opportunity to work on Trackly, an asset management web application that helps Digital NEST keep track of organizational assets such as computers, cameras, monitors, and more.\n\nOne challenge users faced was having to create separate entries for every asset they wanted to add to the system. This process became time-consuming, especially when managing large numbers of assets. Our goal for the summer was to develop a bulk asset import feature that would allow users to upload a CSV file containing data for multiple assets at once.",
       link: "/projects/trackly",
@@ -90,3 +93,7 @@ export const projects = {
     },
   ],
 };
+
+export const featuredProjects = Object.values(projects)
+  .flat()
+  .filter((project) => project.featured);
