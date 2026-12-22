@@ -1,23 +1,8 @@
+import { caseStudies } from "./projects/caseStudies.js";
+
 // Page titles and descriptions. Used in the browser (PageTitle.jsx) and by
 // scripts/pages.mjs, which builds one HTML file per page for GitHub Pages.
 export const SITE_URL = "https://oscortes88.github.io";
-
-// Add a project here when you add a page for it.
-// Its address becomes /projects/<slug>.
-export const projectPages = [
-  {
-    slug: "connect",
-    title: "Connect: AI class warm-ups | Oswaldo Cortes-Tinoco",
-    description:
-      "Case study: an AI-powered web app that helps instructors plan short class warm-up activities.",
-  },
-  {
-    slug: "trackly",
-    title: "Trackly: bulk asset import | Oswaldo Cortes-Tinoco",
-    description:
-      "Case study: a CSV import wizard that cut asset uploads from about 30 minutes to 5.",
-  },
-];
 
 export const pages = [
   {
@@ -32,9 +17,10 @@ export const pages = [
     description:
       "Web apps and programs by Oswaldo Cortes-Tinoco, including Connect, Trackly and Mixify.",
   },
-  ...projectPages.map(({ slug, ...page }) => ({
+  ...caseStudies.map(({ slug, pageTitle, pageDescription }) => ({
     path: `/projects/${slug}`,
-    ...page,
+    title: pageTitle,
+    description: pageDescription,
   })),
 ];
 

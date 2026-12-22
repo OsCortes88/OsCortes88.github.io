@@ -7,8 +7,7 @@ import {
 } from "react-router-dom";
 import Home from "./Home";
 import Projects from "./Projects";
-import Trackly from "./projects/Trackly";
-import Connect from "./projects/Connect";
+import ProjectPage from "./projects/ProjectPage";
 import NotFound from "./NotFound";
 import PageTitle from "./PageTitle";
 import ScrollToTop from "./ScrollToTop";
@@ -65,8 +64,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<Projects />} />
-          <Route path="/projects/trackly" element={<Trackly />} />
-          <Route path="/projects/connect" element={<Connect />} />
+          <Route path="/projects/:slug" element={<ProjectPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
