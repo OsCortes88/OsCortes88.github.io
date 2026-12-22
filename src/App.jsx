@@ -1,10 +1,5 @@
-import {
-  BrowserRouter as Router,
-  Routes,
-  Route,
-  Link,
-  NavLink,
-} from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import NavBar from "./components/NavBar";
 import PageTitle from "./components/PageTitle";
 import ScrollToTop from "./components/ScrollToTop";
 import Home from "./pages/Home";
@@ -22,40 +17,7 @@ function App() {
         Skip to content
       </a>
 
-      {/* Shared Navigation Bar */}
-      <nav className="pl-4 pr-8 md:pl-12 md:pr-18 py-5 bg-black border-b border-b-zinc-700 text-white flex items-center justify-between">
-        <Link to="/">
-          <img
-            className="object-cover h-10"
-            src="/img/icons/initials.png"
-            alt="Oswaldo Cortes-Tinoco, home"
-          />
-        </Link>
-
-        <div className="flex gap-6">
-          <NavLink
-            to="/"
-            className={({ isActive }) =>
-              isActive
-                ? "text-blue-400"
-                : "hover:text-blue-400 transition-colors"
-            }
-          >
-            Home
-          </NavLink>
-
-          <NavLink
-            to="/projects"
-            className={({ isActive }) =>
-              isActive
-                ? "text-blue-400"
-                : "hover:text-blue-400 transition-colors"
-            }
-          >
-            Projects
-          </NavLink>
-        </div>
-      </nav>
+      <NavBar />
 
       {/* Page Routing */}
       <div id="content" tabIndex={-1} className="outline-none">
