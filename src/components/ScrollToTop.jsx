@@ -1,12 +1,27 @@
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
 
+/**
+ * React Router keeps the scroll position when you change pages, so a link
+ * near the bottom of Home would open the next page halfway down. This resets
+ * it on every page change. If the URL has a #hash (e.g. /about#filmography),
+ * it scrolls to that element instead. Renders nothing.
+ */
 export default function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+  useLayoutEffect(() => {
+    if (hash) {
+      const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (target) {
+        target.scrollIntoView();
+        return;
+      }
+    }
+    // "instant" overrides the smooth scrolling set on <html>. A smooth scroll
+    // would glide past every <Reveal> on the new page and use them all up.
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname, hash]);
 
   return null;
 }
