@@ -1,4 +1,5 @@
 import { ExternalLink, MapPin } from "lucide-react";
+import { Link } from "react-router-dom";
 import Footer from "./Footer";
 import ProjectCard from "./ProjectCard";
 import { projects } from "./Projects";
@@ -68,13 +69,12 @@ export default function Home() {
           >
             Featured Projects
           </SectionHeading>
-          <a
-            href="https://oscortes88.github.io/#/projects"
+          <Link
+            to="/projects"
             className="flex tm-home-box-2-link gap-2 justify-center items-center my-8"
           >
             View Projects
-            <ExternalLink />
-          </a>
+          </Link>
         </Reveal>
 
         <Reveal>

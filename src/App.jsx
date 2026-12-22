@@ -1,8 +1,10 @@
-import { HashRouter as Router, Routes, Route, NavLink } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, NavLink } from "react-router-dom";
 import Home from "./Home";
 import Projects from "./Projects";
 import Trackly from "./projects/Trackly";
 import Connect from "./projects/Connect";
+import NotFound from "./NotFound";
+import PageTitle from "./PageTitle";
 import ScrollToTop from "./ScrollToTop";
 
 function App() {
@@ -40,11 +42,13 @@ function App() {
       {/* Page Routing */}
       <div className="">
         <ScrollToTop />
+        <PageTitle />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/trackly" element={<Trackly />} />
           <Route path="/projects/connect" element={<Connect />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
     </Router>
