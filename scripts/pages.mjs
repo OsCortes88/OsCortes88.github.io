@@ -1,7 +1,7 @@
 // Runs after `vite build`. GitHub Pages has no server-side routing, so every
 // page needs its own HTML file for direct visits and refreshes to work.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { NOT_FOUND_TITLE, SITE_URL, pages } from "../src/site.js";
+import { NOT_FOUND_TITLE, SITE_URL, pages } from "../src/data/site.js";
 
 const escape = (text) =>
   text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");

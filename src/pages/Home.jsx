@@ -1,11 +1,14 @@
 import { ExternalLink, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
-import Footer from "./Footer";
-import ProjectCard from "./ProjectCard";
-import { projects } from "./Projects";
-import Reveal, { SLIDE_FROM } from "./Reveal";
-import SectionHeading from "./SectionHeader";
-import Skills from "./Skills";
+import ExperienceCard from "../components/ExperienceCard";
+import Footer from "../components/Footer";
+import ProjectCard from "../components/ProjectCard";
+import Reveal from "../components/Reveal";
+import SectionHeading from "../components/SectionHeader";
+import Skills from "../components/Skills";
+import { experience } from "../data/experience";
+import { projects } from "../data/projects";
+import { SLIDE_FROM } from "../data/slideDirections";
 
 export default function Home() {
   return (
@@ -133,29 +136,9 @@ export default function Home() {
             id="experience"
             className="flex flex-col gap-8 items-center justify-center w-full"
           >
-            <div className="flex p-5 items-center bg-(--brand-charcoal) rounded-2xl border border-zinc-700 gap-5">
-              <img
-                src="/img/icons/digital-nest-inc-logo.jpg"
-                alt=""
-                className="rounded-2xl h-15 w-15"
-              />
-              <div className="flex flex-col">
-                <h3 className="text-2xl">BizzNEST</h3>
-                <p className="text-sm sm:text-base">September 2026 - Present</p>
-              </div>
-            </div>
-
-            <div className="flex p-5 items-center bg-(--brand-charcoal) rounded-2xl border border-zinc-700 gap-5">
-              <img
-                src="/img/icons/uber.png"
-                alt=""
-                className="rounded-2xl h-15 w-15"
-              />
-              <div className="flex flex-col">
-                <h3 className="text-2xl">Uber</h3>
-                <p className="text-sm sm:text-base">May 2023 - August 2023</p>
-              </div>
-            </div>
+            {experience.map((job) => (
+              <ExperienceCard key={job.company} {...job} />
+            ))}
             <a
               href="https://docs.google.com/document/d/1ot_hIcSndYVe4vVYqQdZgg8NTJPuTOY_PhlAhl9MUIo/edit?usp=sharing"
               target="_blank"

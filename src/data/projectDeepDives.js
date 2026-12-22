@@ -1,10 +1,10 @@
 // One entry per case study page. The page address is /projects/<slug>.
 // To add a page, copy an entry and edit it: the route, page title, sitemap
 // and Back/Next links all come from this list. Then set the project's link to
-// "/projects/<slug>" in Projects.jsx so its card points here.
+// "/projects/<slug>" in projects.js so its card points here.
 //
 // Keep this file plain data (no JSX or images): the build script reads it too.
-export const caseStudies = [
+export const projectDeepDives = [
   {
     slug: "connect",
     title: "Connect",
@@ -13,7 +13,7 @@ export const caseStudies = [
       "Case study: an AI-powered web app that helps instructors plan short class warm-up activities.",
     intro:
       "Digital NEST runs multiple programs that help members explore tech and build themselves professionally. One thing nearly every instructor has in common is their 10-to-15-minute connection activities. Sometimes these tie to the day’s subject, and sometimes they’re just a way to get to know members better.",
-    // Names must match the badges in Skills.jsx
+    // Names must match the badges in skills.js
     tech: [
       "React",
       "shadcn/ui",

@@ -5,12 +5,12 @@ import {
   Link,
   NavLink,
 } from "react-router-dom";
-import Home from "./Home";
-import Projects from "./Projects";
-import ProjectPage from "./projects/ProjectPage";
-import NotFound from "./NotFound";
-import PageTitle from "./PageTitle";
-import ScrollToTop from "./ScrollToTop";
+import PageTitle from "./components/PageTitle";
+import ScrollToTop from "./components/ScrollToTop";
+import Home from "./pages/Home";
+import NotFound from "./pages/NotFound";
+import ProjectPage from "./pages/ProjectPage";
+import Projects from "./pages/Projects";
 
 function App() {
   return (

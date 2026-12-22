@@ -10,11 +10,12 @@ import {
   Users2Icon,
 } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
-import Footer from "../Footer";
-import NotFound from "../NotFound";
-import Reveal, { SLIDE_FROM } from "../Reveal";
-import { TechBadges } from "../Skills";
-import { caseStudies } from "./caseStudies";
+import Footer from "../components/Footer";
+import Reveal from "../components/Reveal";
+import TechBadges from "../components/TechBadges";
+import { projectDeepDives } from "../data/projectDeepDives";
+import { SLIDE_FROM } from "../data/slideDirections";
+import NotFound from "./NotFound";
 
 const HIGHLIGHT_ICONS = { clock: Clock, users: Users2Icon };
 
@@ -62,16 +63,16 @@ function Highlight({ icon, label, text }) {
   );
 }
 
-// Renders /projects/:slug from the matching entry in caseStudies.js
+// Renders /projects/:slug from the matching entry in projectDeepDives.js
 export default function ProjectPage() {
   const { slug } = useParams();
-  const index = caseStudies.findIndex((project) => project.slug === slug);
+  const index = projectDeepDives.findIndex((project) => project.slug === slug);
 
   if (index === -1) return <NotFound />;
 
-  const project = caseStudies[index];
-  const previous = caseStudies[index - 1];
-  const next = caseStudies[index + 1];
+  const project = projectDeepDives[index];
+  const previous = projectDeepDives[index - 1];
+  const next = projectDeepDives[index + 1];
   const pathTo = (other) => (other ? `/projects/${other.slug}` : "/projects");
 
   return (

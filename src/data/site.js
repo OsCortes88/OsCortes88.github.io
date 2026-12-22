@@ -1,4 +1,4 @@
-import { caseStudies } from "./projects/caseStudies.js";
+import { projectDeepDives } from "./projectDeepDives.js";
 
 // Page titles and descriptions. Used in the browser (PageTitle.jsx) and by
 // scripts/pages.mjs, which builds one HTML file per page for GitHub Pages.
@@ -17,7 +17,7 @@ export const pages = [
     description:
       "Web apps and programs by Oswaldo Cortes-Tinoco, including Connect, Trackly and Mixify.",
   },
-  ...caseStudies.map(({ slug, pageTitle, pageDescription }) => ({
+  ...projectDeepDives.map(({ slug, pageTitle, pageDescription }) => ({
     path: `/projects/${slug}`,
     title: pageTitle,
     description: pageDescription,
