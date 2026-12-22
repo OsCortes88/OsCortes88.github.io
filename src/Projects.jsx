@@ -103,7 +103,7 @@ export default function Projects() {
   return (
     <>
       <header>
-        <div className="flex flex=col justify-center items-center relative bg-[url('/img/backgrounds/blur.jpg')] bg-cover bg-center min-h-[60vh] md:min-h-[75vh] w-full">
+        <div className="flex flex-col justify-center items-center relative bg-[url('/img/backgrounds/blur.jpg')] bg-cover bg-center min-h-[60vh] md:min-h-[75vh] w-full">
           <div className="absolute inset-0 bg-black/50"></div>
 
           <Reveal direction={SLIDE_FROM.right}>

@@ -29,7 +29,7 @@ export default function Trackly() {
             <h1 className="text-5xl">Trackly</h1>
             <p className="text-[#b9b9c4]">
               An asset management web app that helps Digital NEST keep track of
-              computers, cameras, monitors, and more throught there 5 centers in
+              computers, cameras, monitors, and more throughout their 5 centers in
               California.
             </p>
             <div className="flex flex-row flex-wrap gap-5">

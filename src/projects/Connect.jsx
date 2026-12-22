@@ -246,10 +246,10 @@ export default function Connect() {
                     <ul className="pt-2 list-disc pl-5 marker:text-blue-500 text-[#b9b9c4]">
                       <li>
                         Built the prompt form components to take in user input
-                        and send it to the backend for.
+                        and send it to the backend.
                       </li>
                       <li>
-                        incorporated Shadcn components to create a mini bookmark
+                        Incorporated Shadcn components to create mini bookmark
                         and history menus.
                       </li>
                     </ul>

@@ -12,7 +12,7 @@ export default function Home() {
       {/* Page Banner */}
 
       <header>
-        <div className="flex flex=col justify-center items-center relative bg-[url('/img/backgrounds/blue2.jpg')] bg-cover bg-center min-h-[60vh] md:min-h-[75vh] w-full">
+        <div className="flex flex-col justify-center items-center relative bg-[url('/img/backgrounds/blue2.jpg')] bg-cover bg-center min-h-[60vh] md:min-h-[75vh] w-full">
           <div className="absolute inset-0 bg-black/40"></div>
           <Reveal direction={SLIDE_FROM.right}>
             <div className="flex flex-col gap-5 relative z-10 p-8 justify-center items-center text-white">
@@ -21,7 +21,7 @@ export default function Home() {
                 className="rounded-full h-45 w-auto"
               />
               <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center">
-                Oswaldo Cortes-TInoco
+                Oswaldo Cortes-Tinoco
               </h1>
               <p className="text-sm sm:text-base">Software Engineer</p>
               <div className="flex">
