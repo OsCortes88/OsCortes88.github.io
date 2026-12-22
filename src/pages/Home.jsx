@@ -84,9 +84,9 @@ export default function Home() {
         <Reveal>
           <section
             id="featured-projects"
-            className="flex flex-col items-center justify-center mb-8 w-full"
+            className="mb-8 md:-mx-14 lg:-mx-10"
           >
-            <div className="flex flex-col md:flex-row gap-10 w-full">
+            <div className="flex flex-col items-center md:flex-row md:flex-wrap md:items-stretch md:justify-center gap-10">
               {featuredProjects.map((project) => (
                 <Reveal key={project.title} direction={SLIDE_FROM.right}>
                   <ProjectCard {...project} />

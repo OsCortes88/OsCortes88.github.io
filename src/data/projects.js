@@ -31,6 +31,7 @@ export const projects = {
     },
     {
       title: "Mixify App",
+      featured: true,
       description:
         "This web application is for music enthusiasts, people who are eager to explore new music.\nWith Mixify, you can create an account and see the latest releases of singles, albums, and compilations on Spotify. You can also search for songs and add them to a community playlist where people can discover new music. You can visit the community playlist and preview songs if you are feeling adventurous. In addition, you can search for the top tracks of an artist.",
       link: "https://github.com/OsCortes88/Mixify",
