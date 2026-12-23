@@ -88,7 +88,7 @@ export const projectDeepDives = [
     poster: "/img/projects/trackly-dashboard.webp",
     facts: [
       { label: "My role", text: "Full stack, CSV import" },
-      { label: "Team", text: "4 members", todo: "size and roles" },
+      { label: "Team", text: "3 members", todo: "size and roles" },
       { label: "Date", text: "Summer 2026" },
     ],
     problem: [
