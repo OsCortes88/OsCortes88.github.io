@@ -13,6 +13,8 @@ export default function WorkCarousel({ projects }) {
   const canScroll = !(edges.start && edges.end);
 
   const measure = () => {
+    // Can still fire once while the page is changing, after the list is gone
+    if (!listRef.current) return;
     const { scrollLeft, scrollWidth, clientWidth } = listRef.current;
     const start = scrollLeft < 8;
     const end = scrollLeft > scrollWidth - clientWidth - 8;
