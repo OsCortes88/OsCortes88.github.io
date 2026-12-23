@@ -1,4 +1,9 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Outlet,
+  Route,
+  Routes,
+} from "react-router-dom";
 import NavBar from "./components/NavBar";
 import PageTitle from "./components/PageTitle";
 import ScrollToTop from "./components/ScrollToTop";
@@ -25,8 +30,16 @@ function App() {
         <PageTitle />
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/projects/:slug" element={<ProjectPage />} />
+          <Route
+            element={
+              <div className="flow-root">
+                <Outlet />
+              </div>
+            }
+          >
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/projects/:slug" element={<ProjectPage />} />
+          </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
