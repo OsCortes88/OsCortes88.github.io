@@ -1,4 +1,4 @@
-// Top of each project page: the ribbon image with the title on a see-through
+// Top of the resume and each project page: the ribbon image with the title on a see-through
 // card. "above" goes before the title (the breadcrumb), and children go after
 // the text. Same look as the top of the Projects page.
 export default function PageHeader({ title, intro, above, children }) {

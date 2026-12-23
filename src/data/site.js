@@ -17,6 +17,12 @@ export const pages = [
     description:
       "Web apps and programs by Oswaldo Cortes-Tinoco, including Connect, Trackly and Mixify.",
   },
+  {
+    path: "/resume",
+    title: "Resume | Oswaldo Cortes-Tinoco",
+    description:
+      "Resume of Oswaldo Cortes-Tinoco, a software engineer who works in React and TypeScript.",
+  },
   ...projectDeepDives.map(({ slug, pageTitle, pageDescription }) => ({
     path: `/projects/${slug}`,
     title: pageTitle,

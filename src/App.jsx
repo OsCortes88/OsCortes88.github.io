@@ -11,6 +11,7 @@ import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
 import ProjectPage from "./pages/ProjectPage";
 import Projects from "./pages/Projects";
+import Resume from "./pages/Resume";
 
 function App() {
   return (
@@ -39,6 +40,7 @@ function App() {
           >
             <Route path="/projects" element={<Projects />} />
             <Route path="/projects/:slug" element={<ProjectPage />} />
+            <Route path="/resume" element={<Resume />} />
           </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>
