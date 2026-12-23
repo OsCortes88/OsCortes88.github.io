@@ -10,7 +10,7 @@ export default function LetsConnect() {
       aria-labelledby="contact-title"
       className="shell pt-7 pb-14"
     >
-      <div className="band card-outline flex flex-wrap items-center justify-between gap-7 bg-band-teal px-[clamp(1.25rem,4vw,2.75rem)] py-10 max-md:justify-center max-md:text-center">
+      <div className="band card-outline flex flex-wrap items-center justify-between gap-7 glow-center px-[clamp(1.25rem,4vw,2.75rem)] py-10 max-md:justify-center max-md:text-center">
         <div className="flex flex-[1_1_21rem] flex-col gap-3">
           <SectionHeading id="contact-title">Let’s connect</SectionHeading>
           <p className="text-lg">

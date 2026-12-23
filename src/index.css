@@ -20,6 +20,8 @@
   --ridge: #17324a; /* back mountains and skill cards */
   --band: #12283c; /* featured projects */
   --band-teal: #0a4a4d; /* let's connect card */
+  --glow: #0d716e; /* brightest part of the let's connect glow */
+  --glow-soft: rgb(13 113 110 / 0.8); /* same teal, softer for skill cards */
   --band-button: #e9ecee;
   --accent: #fd9950;
   --on-accent: #1f2124;
@@ -52,7 +54,6 @@
   --color-panel: var(--panel);
   --color-ridge: var(--ridge);
   --color-band: var(--band);
-  --color-band-teal: var(--band-teal);
   --color-band-button: var(--band-button);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
@@ -103,7 +104,41 @@
   border-radius: var(--radius-card);
 }
 
-/* White text for the solid dark sections. Add bg-band or bg-band-teal. */
+/* Skill cards: teal light from the top left corner. "border-box" stretches it
+   under the border, so it doesn't repeat there. */
+@utility glow-corner {
+  background:
+    radial-gradient(circle at 0% 0%, var(--glow-soft), transparent 65%)
+      border-box,
+    var(--ridge);
+
+  /* Phones center the titles, so the light moves above them */
+  @media (width < 48rem) {
+    background:
+      radial-gradient(
+          ellipse 85% 95% at 50% 0%,
+          var(--glow-soft),
+          transparent 75%
+        )
+        border-box,
+      var(--ridge);
+  }
+}
+
+/* Let's connect: teal light in the middle that fades into the page color */
+@utility glow-center {
+  background:
+    radial-gradient(
+        ellipse 60% 95% at 50% 50%,
+        var(--glow),
+        var(--band-teal) 45%,
+        transparent
+      )
+      border-box,
+    var(--page);
+}
+
+/* White text for the dark sections. Add a background like bg-band. */
 @utility band {
   --focus: #ffffff;
   color: #ffffff;
