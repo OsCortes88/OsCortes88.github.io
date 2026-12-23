@@ -28,7 +28,7 @@ export default function ProjectCard({
       <TechBadges names={tech} className="max-md:justify-center" />
       <div className="mt-auto pt-2">
         <ButtonLink to={link} variant="accent">
-          {isCaseStudy ? "Read the case study" : "See the code"}
+          {isCaseStudy ? "Learn More" : "See the code"}
           <span className="sr-only">: {title}</span>
         </ButtonLink>
       </div>
