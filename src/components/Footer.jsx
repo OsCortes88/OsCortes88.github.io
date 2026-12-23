@@ -38,8 +38,8 @@ export default function Footer() {
       </nav>
 
       <div className="shell">
-        <p className="border-t border-rule py-6 text-base text-balance max-md:text-center">
-          Copyright © 2026 Oswaldo Cortes-Tinoco
+        <p className="border-t border-rule py-6 text-center text-base text-balance">
+          Copyright © {new Date().getFullYear()} Oswaldo Cortes-Tinoco
         </p>
       </div>
     </footer>
