@@ -140,6 +140,35 @@
     var(--page);
 }
 
+/* Animates a <details> open and closed. ::details-content is the part that
+   opens: growing its grid row from 0fr to 1fr animates to the height of the
+   content, whatever it is. Its child needs "min-h-0 overflow-y-clip" so the row
+   can shrink to nothing. "allow-discrete" keeps the content showing until it
+   has finished closing. Browsers without support just open it at once. */
+@utility expand-details {
+  &::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 400ms ease-out,
+      opacity 400ms ease-out,
+      content-visibility 400ms allow-discrete;
+  }
+
+  &[open]::details-content {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  /* The reduced motion rule at the bottom doesn't reach this pseudo-element */
+  @media (prefers-reduced-motion: reduce) {
+    &::details-content {
+      transition: none;
+    }
+  }
+}
+
 /* White text for the dark sections. Add a background like bg-band. */
 @utility band {
   --focus: #ffffff;
