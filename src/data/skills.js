@@ -1,8 +1,11 @@
+import { AppWindow, CodeXml, Database, Server, Wrench } from "lucide-react";
+
 // Skill badges shown on Home, grouped by section. Project pages reuse them by
-// name through <TechBadges />.
+// name through <TechBadges />. "icon" sits beside the group's title.
 export const groups = [
   {
     title: "Languages",
+    icon: CodeXml,
     badges: [
       {
         name: "JavaScript",
@@ -27,6 +30,7 @@ export const groups = [
   },
   {
     title: "Frontend",
+    icon: AppWindow,
     badges: [
       {
         name: "React",
@@ -77,6 +81,7 @@ export const groups = [
   },
   {
     title: "Backend",
+    icon: Server,
     badges: [
       {
         name: "Node.js",
@@ -100,6 +105,7 @@ export const groups = [
   },
   {
     title: "Databases",
+    icon: Database,
     badges: [
       {
         name: "MySQL",
@@ -117,6 +123,7 @@ export const groups = [
   },
   {
     title: "Tools",
+    icon: Wrench,
     badges: [
       { name: "Git", logo: "git", logoColor: "white", labelColor: "F05033" },
       {

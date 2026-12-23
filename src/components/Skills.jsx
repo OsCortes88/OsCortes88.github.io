@@ -6,12 +6,19 @@ import TechBadges from "./TechBadges";
 export default function Skills() {
   return (
     <div className="flex flex-wrap gap-5">
-      {groups.map(({ title, badges }) => (
+      {groups.map(({ title, icon: Icon, badges }) => (
         <div
           key={title}
-          className="flex min-w-0 flex-[1_1_18rem] flex-col card-outline gap-4 bg-ridge p-6 max-md:text-center"
+          className="flex min-w-0 flex-[1_1_18rem] flex-col card-outline gap-4 bg-ridge p-6"
         >
-          <h3 className="text-[1.3125rem]">{title}</h3>
+          <h3 className="flex items-center gap-2.5 text-[1.3125rem] max-md:justify-center">
+            <Icon
+              size={24}
+              aria-hidden="true"
+              className="shrink-0 text-accent"
+            />
+            {title}
+          </h3>
           <TechBadges
             names={badges.map((badge) => badge.name)}
             className="max-md:justify-center"
