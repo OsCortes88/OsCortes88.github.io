@@ -1,87 +1,110 @@
+import { useState } from "react";
 import Footer from "../components/Footer";
-import ProjectCard from "../components/ProjectCard";
-import Reveal from "../components/Reveal";
-import { projects } from "../data/projects";
-import { SLIDE_FROM } from "../data/slideDirections";
-import { scrollToSelection } from "../utils/scrollToSelection";
+import FunProject from "../components/FunProject";
+import LetsConnect from "../components/LetsConnect";
+import SectionHeading from "../components/SectionHeader";
+import WorkCarousel from "../components/WorkCarousel";
+import { funProjects, selectedWork } from "../data/projects";
 
-// Page sections, in order. Add one here when you add a group to projects.js.
-const sections = [
-  { id: "node", title: "Node.js", items: projects.node },
-  { id: "c", title: "C++ & Python", items: projects.cAndPython },
-  { id: "html", title: "HTML & JS", items: projects.HTMLANdJS },
-  { id: "java", title: "Java", items: projects.java },
+const ALL = "All";
+const allProjects = [...selectedWork, ...funProjects];
+const filters = [
+  ALL,
+  ...new Set(allProjects.flatMap((project) => project.languages)),
 ];
 
-export default function Projects() {
+function LanguageFilter({ language, onChange, count }) {
   return (
     <>
-      <header>
-        <div className="flex flex-col justify-center items-center relative bg-[url('/img/backgrounds/blur.jpg')] bg-cover bg-center min-h-[60vh] md:min-h-[75vh] w-full">
-          <div className="absolute inset-0 bg-black/50"></div>
-
-          <Reveal direction={SLIDE_FROM.right}>
-            <div className="flex flex-col gap-10 relative z-10 p-8 justify-center items-center min-h-[60vh]">
-              <h1 className="text-white text-4xl font-bold text-center">
-                Computer Projects
-              </h1>
-
-              <div className="flex flex-wrap justify-center gap-3 text-white">
-                {sections.map(({ id, title }) => (
-                  <button
-                    key={id}
-                    type="button"
-                    onClick={() => scrollToSelection(id)}
-                    className="cursor-pointer bg-blue-500/50 px-6 py-3 rounded hover:bg-blue-600 hover:scale-105 transition"
-                  >
-                    {title}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </header>
-
-      <main className="flex flex-col items-center pb-10 gap-10 mx-4 sm:mx-10 lg:mx-48">
-        {sections.map(({ id, title, items }, index) => {
-          // The line colors swap sides on every other section
-          const [leftColor, rightColor] =
-            index % 2 === 0
-              ? ["border-(--brand-red)", "border-(--brand-blue)"]
-              : ["border-(--brand-blue)", "border-(--brand-red)"];
-
-          return (
-            <Reveal
-              key={id}
-              className="w-full max-w-4xl mx-auto flex flex-col items-center"
+      <div
+        role="group"
+        aria-labelledby="filter-label"
+        className="flex flex-col gap-3"
+      >
+        <span id="filter-label">Filter by language</span>
+        <div className="flex flex-wrap gap-2.5 max-md:justify-center">
+          {filters.map((name) => (
+            <button
+              key={name}
+              type="button"
+              aria-pressed={name === language}
+              onClick={() => onChange(name)}
+              className="min-h-11 cursor-pointer rounded-full border-2 border-current px-4.5 transition-colors not-aria-pressed:hover:bg-ink not-aria-pressed:hover:text-page aria-pressed:bg-accent aria-pressed:text-on-accent"
             >
-              <section
-                id={id}
-                className="flex flex-col items-center justify-center"
-              >
-                <div className="flex items-center justify-center my-8 w-full">
-                  <div className={`grow border-t ${leftColor}`}></div>
-                  <h2 className="px-6 sm:px-12 md:px-20 text-2xl sm:text-3xl uppercase text-center">
-                    {title}
-                  </h2>
-                  <div className={`grow border-t ${rightColor}`}></div>
-                </div>
+              {name}
+            </button>
+          ))}
+        </div>
+      </div>
+      <p role="status">
+        Showing {count} {language === ALL ? "selected" : language}{" "}
+        {count === 1 ? "project" : "projects"}
+      </p>
+    </>
+  );
+}
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                  {items.map((project, i) => (
-                    <Reveal
-                      key={project.title}
-                      direction={i % 2 === 0 ? SLIDE_FROM.left : SLIDE_FROM.right}
-                    >
-                      <ProjectCard {...project} />
-                    </Reveal>
-                  ))}
-                </div>
-              </section>
-            </Reveal>
-          );
-        })}
+export default function Projects() {
+  const [language, setLanguage] = useState(ALL);
+
+  // The filter only changes the carousel, which pulls in matching projects from
+  // "Just for fun" too. The "Just for fun" list itself always shows everything.
+  const work =
+    language === ALL
+      ? selectedWork
+      : allProjects.filter((project) => project.languages.includes(language));
+
+  return (
+    <>
+      <main>
+        <div className="relative overflow-hidden bg-nav">
+          {/* Decoration only, so the alt text is empty. On phones it sits at
+              the top and fades out behind the card. */}
+          <img
+            src="/img/backgrounds/ribbons.webp"
+            alt=""
+            width={2560}
+            height={1200}
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover object-[72%_50%] max-md:h-80 max-md:mask-b-from-60%"
+          />
+          <div className="shell relative py-[clamp(2.5rem,6vw,5rem)] max-md:pt-52">
+            <div className="flex max-w-2xl flex-col card gap-5 bg-panel p-[clamp(1.5rem,4vw,2.75rem)] max-md:text-center">
+              <h1 className="text-[clamp(2.125rem,5vw,3.75rem)]">Projects</h1>
+              <p className="max-w-[60ch] text-xl/relaxed">
+                Start with the work I’d talk about in an interview. The games
+                and experiments are below.
+              </p>
+              <LanguageFilter
+                language={language}
+                onChange={setLanguage}
+                count={work.length}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* The key starts the row over at the first card on every filter */}
+        <WorkCarousel key={language} projects={work} />
+
+        <section
+          aria-labelledby="fun-title"
+          className="shell flex flex-col gap-5 pt-10 pb-7"
+        >
+          <div className="flex flex-col gap-2.5 max-md:text-center">
+            <SectionHeading id="fun-title">Just for fun</SectionHeading>
+            <p className="text-lg">
+              Games and small experiments. Open one to see more.
+            </p>
+          </div>
+          <div className="border-t border-rule">
+            {funProjects.map((project) => (
+              <FunProject key={project.title} {...project} />
+            ))}
+          </div>
+        </section>
+
+        <LetsConnect />
       </main>
 
       <Footer />

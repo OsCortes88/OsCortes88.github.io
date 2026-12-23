@@ -38,7 +38,7 @@
   --aurora-4: #4a7fc0;
   --stars: rgb(255 255 255 / 0.75);
 
-  /* Old colors, still used by Projects and the project pages */
+  /* Old colors, still used by the project pages */
   --brand-blue: #2fc8fc;
   --brand-purple: #5219b0;
   --brand-red: #cb0f46;
@@ -173,29 +173,6 @@
     outline: 3px solid var(--focus);
     outline-offset: 3px;
   }
-}
-
-.tm-home-box-2-link {
-  display: flex;
-  align-items: flex-start;
-  height: 100%;
-  color: white;
-  transition: all 0.3s ease;
-  text-align: center;
-}
-.tm-home-box-2-link:hover,
-.tm-home-box-2-link:focus {
-  color: #2fbaf5;
-}
-
-.tm-home-box-2-link img {
-  transition: filter 0.3s ease;
-}
-
-.tm-home-box-2-link:hover img,
-.tm-home-box-2-link:focus img {
-  filter: brightness(0) saturate(100%) invert(62%) sepia(83%) saturate(747%)
-    hue-rotate(169deg) brightness(96%) contrast(95%);
 }
 
 @media (prefers-reduced-motion: reduce) {

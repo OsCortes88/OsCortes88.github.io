@@ -1,92 +1,124 @@
-// Cards shown on Projects. For a case study page, also add an entry to
-// projectDeepDives.js. The Home carousel has its own list in featuredProjects.js.
-export const projects = {
-  node: [
-    {
-      title: "Connect",
-      description:
-        "One challenge instructors often face is capturing students' attention at the start of class. Without engagement, even the best lesson can struggle to make an impact. Yet creating meaningful icebreakers or introductory activities takes valuable planning time.\n\nConnect is an AI-powered web application that helps instructors quickly generate engaging class activities designed to build connections with students and smoothly introduce lesson content. By reducing prep time and providing relevant, tailored activities, Connect helps educators create a more engaging start to every class.",
-      link: "/projects/connect",
-      image: "/img/projects/Connect.png",
-      date: "September 15, 2026",
-    },
-    {
-      title: "Trackly",
-      description:
-        "Through the Digital NEST WIT Pathway course, I had the opportunity to work on Trackly, an asset management web application that helps Digital NEST keep track of organizational assets such as computers, cameras, monitors, and more.\n\nOne challenge users faced was having to create separate entries for every asset they wanted to add to the system. This process became time-consuming, especially when managing large numbers of assets. Our goal for the summer was to develop a bulk asset import feature that would allow users to upload a CSV file containing data for multiple assets at once.",
-      link: "/projects/trackly",
-      image: "/img/projects/Trackly.png",
-      date: "July 15, 2026",
-    },
-    {
-      title: "LIBSC Better Maps App",
-      description:
-        "The Lithium-Ion Battery Supply Chain Better Maps web application was my senior capstone project at CSUMB.\n In this project, I worked closely with the National Renewable Energy Laboratory (NREL) to create a tooling application that generated graphical data on their production facilities.\nUsers could filter the data by state, products, status, and production capacity. In addition, the web application provides an export feature that allows users to download images of the map and table data.",
-      link: "https://github.com/OsCortes88/LIBSC-Better-Maps",
-      image: "/img/projects/LIBSC.png",
-      date: "May 13, 2024",
-    },
-    {
-      title: "Mixify App",
-      description:
-        "This web application is for music enthusiasts, people who are eager to explore new music.\nWith Mixify, you can create an account and see the latest releases of singles, albums, and compilations on Spotify. You can also search for songs and add them to a community playlist where people can discover new music. You can visit the community playlist and preview songs if you are feeling adventurous. In addition, you can search for the top tracks of an artist.",
-      link: "https://github.com/OsCortes88/Mixify",
-      image: "/img/projects/mixify.png",
-      date: "May 19, 2023",
-    },
-  ],
-  cAndPython: [
-    {
-      title: "Panther Casino",
-      description:
-        "Are you looking for a way to gamble without losing any money? If so, then look no more, the Panther casino is ideal for you.\nWe have games such as roulette, blackjack, and even a number-guessing game. No real money is at stake in this casino simulator, so feel free to play as long as you wish and have fun!",
-      link: "https://github.com/OsCortes88/Panther-Casino",
-      image: "/img/projects/Casino.jpg",
-      date: "May 14, 2022",
-    },
-    {
-      title: "Image Filtering",
-      description:
-        "Have you ever wanted to apply a filter to an image? Well, now you can do it easily with a click of a button.\nThis Flask app lets users upload an image and apply filters like Grayscale, Negative, or Sepia. The edited image is saved to their computer and previewed on the webpage. It also includes a weather‑based filter that uses a weather API and a ZIP code to apply an effect that matches local conditions. Additional features include generating a collage from a single image and converting any image into ASCII art saved as a text file.",
-      link: "https://github.com/OsCortes88/CST-205-Final-Project",
-      image: "/img/projects/CSTProject.jpg",
-      date: "May 20, 2022",
-    },
-  ],
-  HTMLANdJS: [
-    {
-      title: "Google Feud Simulator",
-      description:
-        "Have you ever wanted to play Family Feud? Well, today is your day to play something similar with Google Feud.\nSelect one of 4 categories and attempt to get the top 10 things that Google users search for. Keep in mind that 3 strikes and you are out.",
-      link: "https://github.com/OsCortes88/Google-Feud-Simulator",
-      image: "/img/projects/google-project.jpg",
-      date: "December 10, 2022",
-    },
-    {
-      title: "Base Conversion",
-      description:
-        "Looking to learn something new? Come over and visit the Binary/Hex Website.\nThis website serves for educational purposes. Viewers can read about the different numerical systems there are, primarily the binary and hexadecimal systems. This site goes in depth as to what they are and how to make the necessary conversions.",
-      link: "https://github.com/OsCortes88/Base-Converter",
-      image: "/img/projects/baseconverter.png",
-      date: "May 15, 2019",
-    },
-  ],
-  java: [
-    {
-      title: "Battleship",
-      description:
-        "Want to play a game but don't have any friends? Then why not play battleship?\nThis program simulates a single-player game of Battleship in the console. Players have 20 attempts to find all of the enemy’s ships, or they will lose.",
-      link: "https://github.com/OsCortes88/Battle-Ship",
-      image: "/img/projects/battleship.png",
-      date: "November 18, 2018",
-    },
-    {
-      title: "Bingo",
-      description:
-        "Feeling bored? Come ahead and play some Bingo! This program simulates a game of bingo against the computer in a console.\nLocate the values in your ballot and clear a line before the computer does!",
-      link: "https://github.com/OsCortes88/Bingo",
-      image: "/img/projects/bingo.jpg",
-      date: "October 10, 2018",
-    },
-  ],
-};
+// Projects page content. "languages" drives the filter at the top of the page,
+// so a new language shows up there on its own.
+
+// Cards in the "Selected work" carousel, in order. For a case study page, also
+// add an entry to projectDeepDives.js and link to "/projects/<slug>".
+export const selectedWork = [
+  {
+    title: "Trackly",
+    headline: "Cut asset uploads from up to 30 minutes to about 5",
+    summary:
+      "A CSV import for the app Digital NEST uses to track equipment across 5 centers.",
+    languages: ["TypeScript"],
+    tech: ["TypeScript", "React", "Tailwind CSS"],
+    link: "/projects/trackly",
+    image: "/img/projects/trackly-dashboard.webp",
+    alt: "Trackly dashboard with asset counts and charts",
+  },
+  {
+    title: "Connect",
+    // \u2060 keeps "warm-up" from splitting across two lines
+    headline: "Gives instructors a class warm-\u2060up in less planning time",
+    summary:
+      "An AI tool that suggests activities to fit the topic, the focus and the time.",
+    languages: ["TypeScript"],
+    tech: ["TypeScript", "React", "Cloudflare Workers"],
+    link: "/projects/connect",
+    image: "/img/projects/connect-form.webp",
+    alt: "Connect form for generating a class warm-up",
+  },
+  {
+    title: "LIBSC Better Maps",
+    headline: "Mapped battery production facilities with a national lab",
+    summary:
+      "Senior capstone at CSUMB with the National Renewable Energy Laboratory. Filter by state, product, status and capacity.",
+    languages: ["JavaScript"],
+    tech: ["JavaScript", "Node.js"],
+    link: "https://github.com/OsCortes88/LIBSC-Better-Maps",
+    image: "/img/projects/libsc-map.webp",
+    alt: "Map of battery supply chain facilities in North America",
+  },
+  {
+    title: "Mixify",
+    headline: "Turns new Spotify releases into a shared playlist",
+    summary:
+      "Search songs, preview them and add finds to a community playlist.",
+    languages: ["JavaScript"],
+    tech: ["JavaScript", "Node.js"],
+    link: "https://github.com/OsCortes88/Mixify",
+    image: "/img/projects/mixify-home.webp",
+    alt: "Mixify home page showing new singles",
+  },
+];
+
+// Rows in the "Just for fun" list, newest first
+export const funProjects = [
+  {
+    title: "Google Feud Simulator",
+    headline: "Guess the top 10 Google searches",
+    summary:
+      "Pick one of 4 categories and guess what people search for. Three strikes and you are out.",
+    year: 2022,
+    languages: ["JavaScript"],
+    tech: ["JavaScript", "HTML5"],
+    link: "https://github.com/OsCortes88/Google-Feud-Simulator",
+    image: "/img/projects/google-project.jpg",
+    alt: "Google Feud board with ten hidden answers",
+  },
+  {
+    title: "Image Filtering",
+    headline: "Photo filters that match your local weather",
+    summary:
+      "Upload an image and apply grayscale, negative or sepia. It can also match the weather at your ZIP code, build a collage or turn a photo into ASCII art.",
+    year: 2022,
+    languages: ["Python"],
+    tech: ["Python", "Flask"],
+    link: "https://github.com/OsCortes88/CST-205-Final-Project",
+    image: "/img/projects/CSTProject.jpg",
+    alt: "Coastline photo with a weather filter applied",
+  },
+  {
+    title: "Panther Casino",
+    headline: "Roulette, blackjack and number guessing",
+    summary: "A casino simulator where no real money is at stake.",
+    year: 2022,
+    languages: ["C++"],
+    tech: ["C++"],
+    link: "https://github.com/OsCortes88/Panther-Casino",
+    image: "/img/projects/Casino.jpg",
+    alt: "Roulette wheel and table",
+  },
+  {
+    title: "Base Conversion",
+    headline: "Learn binary and hexadecimal",
+    summary: "Explains number systems and walks through the conversions.",
+    year: 2019,
+    languages: ["JavaScript"],
+    tech: ["JavaScript", "HTML5"],
+    link: "https://github.com/OsCortes88/Base-Converter",
+    image: "/img/projects/baseconverter.png",
+    alt: "Binary and hex learning site",
+  },
+  {
+    title: "Battleship",
+    headline: "Find every ship in 20 tries",
+    summary: "A single-player game of Battleship that runs in the console.",
+    year: 2018,
+    languages: ["Java"],
+    tech: ["Java"],
+    link: "https://github.com/OsCortes88/Battle-Ship",
+    image: "/img/projects/battleship.webp",
+    alt: "Battleship cover art",
+  },
+  {
+    title: "Bingo",
+    headline: "Clear a line before the computer does",
+    summary: "A console game of bingo against the computer.",
+    year: 2018,
+    languages: ["Java"],
+    tech: ["Java"],
+    link: "https://github.com/OsCortes88/Bingo",
+    image: "/img/projects/bingo.jpg",
+    alt: "Bingo balls",
+  },
+];
