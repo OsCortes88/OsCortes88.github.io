@@ -51,7 +51,6 @@ function PagerLink({ project, direction }) {
   return (
     <Link
       to={`/projects/${project.slug}`}
-      aria-label={`${direction} project: ${project.title}`}
       className={`group flex flex-col gap-2 ${isNext ? "ml-auto items-end" : "items-start"}`}
     >
       <span className="inline-flex min-h-12 items-center gap-2.5 rounded-full border-2 border-current px-5 font-semibold transition-colors group-hover:bg-accent-dark group-hover:text-on-accent">
