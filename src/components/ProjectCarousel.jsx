@@ -106,7 +106,7 @@ export default function ProjectCarousel() {
   };
 
   const arrowClass =
-    "fill-center inline-flex size-13 cursor-pointer items-center justify-center rounded-full border-2 border-white";
+    "inline-flex size-13 cursor-pointer items-center justify-center rounded-full border-2 border-current transition-colors hover:bg-accent-dark hover:text-on-accent";
 
   return (
     <section

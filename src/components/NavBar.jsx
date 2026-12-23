@@ -72,7 +72,7 @@ export default function NavBar() {
               <SmartLink
                 to={CONTACT_URL}
                 onClick={close}
-                className="fill-center fill-center-ink inline-flex min-h-12 items-center rounded-full bg-accent px-5 font-semibold text-on-accent"
+                className="inline-flex min-h-12 items-center rounded-full bg-accent px-5 font-semibold text-on-accent transition-colors hover:bg-accent-dark"
               >
                 Contact me
               </SmartLink>

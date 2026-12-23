@@ -24,6 +24,7 @@
   --glow-soft: rgb(13 113 110 / 0.8); /* same teal, softer for skill cards */
   --band-button: #e9ecee;
   --accent: #fd9950;
+  --accent-dark: #e47c2f; /* every button on hover */
   --on-accent: #1f2124;
   --rule: #34495c;
   --bar-before: #8a99a8;
@@ -56,6 +57,7 @@
   --color-band: var(--band);
   --color-band-button: var(--band-button);
   --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
   --color-on-accent: var(--on-accent);
   --color-rule: var(--rule);
   --color-bar-before: var(--bar-before);
@@ -142,54 +144,6 @@
 @utility band {
   --focus: #ffffff;
   color: #ffffff;
-}
-
-/* Button hover: a layer of color that grows from the middle to both sides.
-   Orange by default. Set --fill and --fill-text to use other colors. */
-@utility fill-center {
-  --fill: var(--accent);
-  --fill-text: var(--on-accent);
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  transition:
-    color 250ms ease-out,
-    border-color 250ms ease-out;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--fill);
-    transform: scaleX(0);
-    transition: transform 250ms ease-out;
-  }
-
-  &:focus-visible {
-    border-color: var(--fill);
-    color: var(--fill-text);
-  }
-  &:focus-visible::before {
-    transform: scaleX(1);
-  }
-
-  /* Phones have no hover, and would leave the color stuck after a tap */
-  @media (hover: hover) {
-    &:hover {
-      border-color: var(--fill);
-      color: var(--fill-text);
-    }
-    &:hover::before {
-      transform: scaleX(1);
-    }
-  }
-}
-
-/* For the orange button, which needs a different color to fill with */
-@utility fill-center-ink {
-  --fill: var(--ink);
-  --fill-text: var(--page);
 }
 
 @layer base {
