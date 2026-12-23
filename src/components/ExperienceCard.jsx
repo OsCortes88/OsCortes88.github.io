@@ -1,11 +1,34 @@
-export default function ExperienceCard({ company, logo, dates }) {
+import Todo from "./Todo";
+
+export default function ExperienceCard({ company, logo, dates, role, points }) {
   return (
-    <div className="flex p-5 items-center bg-(--brand-charcoal) rounded-2xl border border-zinc-700 gap-5">
-      <img src={logo} alt="" className="rounded-2xl h-15 w-15" />
-      <div className="flex flex-col">
-        <h3 className="text-2xl">{company}</h3>
-        <p className="text-sm sm:text-base">{dates}</p>
+    <article className="flex flex-wrap gap-x-10 gap-y-4 border-t border-rule pt-5.5">
+      <div className="flex flex-[1_1_16rem] items-start gap-4">
+        <img
+          src={logo}
+          alt=""
+          width={64}
+          height={64}
+          className="size-16 shrink-0 rounded-[0.875rem]"
+        />
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <h3 className="text-[1.375rem]">{company}</h3>
+          <p>{dates}</p>
+        </div>
       </div>
-    </div>
+
+      <div className="flex min-w-0 flex-[2_1_24rem] flex-col items-start gap-3">
+        <p className="text-lg font-semibold">{role}</p>
+        {points.length > 0 ? (
+          <ul className="flex max-w-[60ch] list-disc flex-col gap-2.5 pl-5 text-lg">
+            {points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        ) : (
+          <Todo>what you built, for whom, and what changed because of it</Todo>
+        )}
+      </div>
+    </article>
   );
 }
