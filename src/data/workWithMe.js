@@ -9,6 +9,6 @@ export const workWithMe = [
   },
   {
     title: "For clients",
-    paragraphs: ["Want to have an internenet persence? Reach out to me and we will plan out what your website needs!"],
+    paragraphs: ["Want to have an internet presence? Reach out to me and we will plan out what your website needs!"],
   },
 ];
