@@ -7,7 +7,7 @@ export const SITE_URL = "https://oscortes88.github.io";
 export const pages = [
   {
     path: "/",
-    title: "Oswaldo Cortes-Tinoco | Software Engineer in Salinas, CA",
+    title: "Oswaldo Cortes-Tinoco | Software Engineer",
     description:
       "Full stack software engineer building React and TypeScript web apps. See projects, experience and contact details.",
   },

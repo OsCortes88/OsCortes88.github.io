@@ -33,7 +33,7 @@ function Hero() {
             I build web apps that give people their time back.
           </h1>
           <p className="max-w-[60ch] text-xl/relaxed">
-            Software engineer in Salinas, CA. I work in React and TypeScript at
+            Software engineer - I work in React and TypeScript at
             Digital NEST, and interned at Uber.
           </p>
           <div className="flex flex-wrap gap-x-4 gap-y-3 max-md:justify-center">
