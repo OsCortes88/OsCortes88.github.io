@@ -1,7 +1,11 @@
 // One entry per case study page. The page address is /projects/<slug>.
 // To add a page, copy an entry and edit it: the route, page title, sitemap
-// and Back/Next links all come from this list. Then set the project's link to
-// "/projects/<slug>" in projects.js so its card points here.
+// and Previous/Next links all come from this list. Then set the project's link
+// to "/projects/<slug>" in projects.js so its card points here.
+//
+// Optional: demoUrl (adds a "View demo" button), youtubeId, bars and steps
+// ("How it works"). Leave them out and that part of the page is skipped.
+// "todo" notes only show in `npm run dev`, as reminders of what to add.
 //
 // Keep this file plain data (no JSX or images): the build script reads it too.
 export const projectDeepDives = [
@@ -11,8 +15,10 @@ export const projectDeepDives = [
     pageTitle: "Connect: AI class warm-ups | Oswaldo Cortes-Tinoco",
     pageDescription:
       "Case study: an AI-powered web app that helps instructors plan short class warm-up activities.",
+    // \u2060 keeps "warm-ups" from splitting across two lines
+    headline: "Connect: class warm-\u2060ups, planned in less time",
     intro:
-      "Digital NEST runs multiple programs that help members explore tech and build themselves professionally. One thing nearly every instructor has in common is their 10-to-15-minute connection activities. Sometimes these tie to the day’s subject, and sometimes they’re just a way to get to know members better.",
+      "An AI tool that helps instructors plan the first 10 to 15 minutes of class.",
     // Names must match the badges in skills.js
     tech: [
       "React",
@@ -24,48 +30,48 @@ export const projectDeepDives = [
       "Cloudflare Workers",
     ],
     youtubeId: "bFzD2TDcFJk",
-    problem: [
-      "Across different courses, student engagement at the beginning of class is low, which makes sessions feel low-energy and boring.",
-      "In addition, instructors noted that it was frustrating to spend extra time brainstorming activities that didn’t work.",
+    poster: "/img/projects/connect-form.webp",
+    facts: [
+      { label: "My role", text: "Frontend and saved history" },
+      { label: "Team", text: "3 members" },
+      { label: "Date", text: "September 2026" },
     ],
-    goal: [
-      "Ship a working tool that improves student engagement in the first 10 to 15 minutes of class, grounded in how instructors actually run their rooms. The tool must also help instructors brainstorm activities.",
+    problem: [
+      "Classes started with low energy, and instructors spent extra time brainstorming activities that didn’t work.",
     ],
     solution: [
-      "An AI tool where an instructor enters today’s topic, chooses whether the warm-up should tie into that topic or build community in the room, and sets how much time they have. The tool generates an activity, and the instructor can regenerate it or mark it as recommended, which helps the model learn what does and doesn’t work.",
+      "Instructors enter a topic, pick a focus and set the time. The tool generates an activity they can regenerate or mark as recommended, which helps it learn what works.",
     ],
     results: [
-      "Instructors spend less time planning activities and can focus more on class planning.",
-      "Students transitioned into class more focused, and collaboration among them increased.",
+      "Instructors focus more on planning the class itself.",
+      "Students settled in more focused and worked together more.",
     ],
-    // Shown beside the results. Use highlights, or a single metric (see Trackly)
-    highlights: [
-      {
-        icon: "clock",
-        label: "Instructor",
-        text: "More time for class planning",
-      },
-      {
-        icon: "users",
-        label: "Student",
-        text: "Focused starts, more collaboration",
-      },
+    built: [
+      "The prompt form that collects the topic, focus and time.",
+      "Bookmarks, so instructors can reuse activities they like.",
+      "Prompt and activity history, saved in the browser.",
+      "Bookmark and history menus with shadcn/ui.",
     ],
-    contributions: [
-      {
-        area: "Backend",
-        items: [
-          "Engineered client-side storage logic that saves each instructor’s prompt and activity history in the browser’s localStorage.",
-          "Implemented a bookmarking feature so instructors can save and reuse prompts and activities they plan to use again.",
-        ],
-      },
-      {
-        area: "Frontend",
-        items: [
-          "Built the prompt form components to take in user input and send it to the backend.",
-          "Incorporated Shadcn components to create mini bookmark and history menus.",
-        ],
-      },
+    // Sections with no answers yet stay off the live site
+    notes: [
+      // {
+      //   title: "Decisions I made",
+      //   items: [
+      //     {
+      //       question: "Why save history in the browser?",
+      //       answer: "Since instructors use activities for ",
+      //     },
+      //   ],
+      // },
+      // {
+      //   title: "Working with AI",
+      //   items: [
+      //     {
+      //       answer: "Once I had the history e",
+      //       todo: "how you tested the model’s activities, and what you changed",
+      //     },
+      //   ],
+      // },
     ],
   },
   {
@@ -74,36 +80,38 @@ export const projectDeepDives = [
     pageTitle: "Trackly: bulk asset import | Oswaldo Cortes-Tinoco",
     pageDescription:
       "Case study: a CSV import wizard that cut asset uploads from about 30 minutes to 5.",
+    headline: "Trackly: bulk import that turned 30 minutes into 5",
     intro:
-      "An asset management web app that helps Digital NEST keep track of computers, cameras, monitors, and more throughout their 5 centers in California.",
+      "Trackly keeps track of computers, cameras and monitors across Digital NEST’s 5 California centers. I built the feature that adds many assets at once.",
     tech: ["React", "Tailwind CSS", "TypeScript", "HTML5", "Papa Parse"],
     youtubeId: "bCG3AJD3yKo",
-    problem: [
-      "Uploading multiple assets one at a time was slow and time-consuming.",
+    poster: "/img/projects/trackly-dashboard.webp",
+    facts: [
+      { label: "My role", text: "Full stack, CSV import" },
+      { label: "Team", text: "4 members", todo: "size and roles" },
+      { label: "Date", text: "Summer 2026" },
     ],
-    goal: [
-      "Build a semi-automated bulk import feature so users can upload a CSV file containing a list of assets and store them in the application.",
+    problem: [
+      "Staff had to create a separate entry for every asset. With computers, cameras and monitors to log across 5 centers, that added up fast.",
     ],
     solution: [
-      "A step-by-step import wizard: upload the CSV, map columns to asset properties, validate the data, and import straight into the database.",
+      "A step-by-step import wizard: upload the CSV, map columns to asset properties, validate the data, and import straight into the database."
     ],
-    results: [
-      "Uploading assets that used to take up to 30 minutes now takes about 5 minutes, making asset management far more efficient for staff.",
+    bars: [
+      { label: "Adding assets one by one", value: "up to 30 min", minutes: 30 },
+      { label: "Bulk CSV import", value: "about 5 min", minutes: 5 },
     ],
-    metric: "30 min → 5 min",
-    contributions: [
-      {
-        area: "Backend",
-        items: [
-          "Wrote the logic that parses CSV data, maps and validates it, and creates asset entities for database storage.",
-        ],
-      },
-      {
-        area: "Frontend",
-        items: [
-          "Built the bulk import wizard UI: upload a CSV, map columns to asset fields, and save assets to Supabase.",
-        ],
-      },
+    results: [],
+    steps: [
+      { title: "Upload", text: "Pick a CSV file listing the assets." },
+      { title: "Map", text: "Match each column to an asset field." },
+      { title: "Validate", text: "Catch bad data before anything is saved." },
+      { title: "Import", text: "Create the assets in the database." },
     ],
+    built: [
+      "The logic that parses CSV data, maps and validates it, and creates the asset records.",
+      "The import wizard: upload, map columns and save to Supabase.",
+    ],
+    notes: [],
   },
 ];
