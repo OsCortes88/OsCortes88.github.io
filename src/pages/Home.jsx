@@ -5,6 +5,7 @@ import Footer from "../components/Footer";
 import LetsConnect from "../components/LetsConnect";
 import Mountains from "../components/Mountains";
 import ProjectCarousel from "../components/ProjectCarousel";
+import Reveal from "../components/Reveal";
 import SectionHeading from "../components/SectionHeader";
 import Skills from "../components/Skills";
 import Todo from "../components/Todo";
@@ -63,23 +64,32 @@ export default function Home() {
 
         <div className="py-3">
           <section id="experience" className={sectionClass}>
-            <SectionHeading>Experience</SectionHeading>
+            <Reveal>
+              <SectionHeading>Experience</SectionHeading>
+            </Reveal>
             {experience.map((job) => (
-              <ExperienceCard key={job.company} {...job} />
+              <Reveal key={job.company}>
+                <ExperienceCard {...job} />
+              </Reveal>
             ))}
           </section>
 
           <section id="skills" className={sectionClass}>
-            <SectionHeading>Skills</SectionHeading>
+            <Reveal>
+              <SectionHeading>Skills</SectionHeading>
+            </Reveal>
             <Skills />
           </section>
 
           <section id="work-with-me" className={sectionClass}>
-            <SectionHeading>Work with me</SectionHeading>
+            <Reveal>
+              <SectionHeading>Work with me</SectionHeading>
+            </Reveal>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,17.5rem),1fr))] gap-8">
-              {workColumns.map(({ title, paragraphs, todo }) => (
-                <div
+              {workColumns.map(({ title, paragraphs, todo }, i) => (
+                <Reveal
                   key={title}
+                  delay={i * 100}
                   className="flex flex-col items-start gap-3.5 max-md:items-center max-md:text-center"
                 >
                   <h3 className="text-[1.3125rem]">{title}</h3>
@@ -89,7 +99,7 @@ export default function Home() {
                     </p>
                   ))}
                   {todo && <Todo>{todo}</Todo>}
-                </div>
+                </Reveal>
               ))}
             </div>
           </section>

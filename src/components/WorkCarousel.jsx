@@ -47,7 +47,7 @@ export default function WorkCarousel({ projects }) {
     "inline-flex size-13 cursor-pointer items-center justify-center rounded-full bg-accent text-on-accent transition-colors hover:bg-accent-dark aria-disabled:pointer-events-none aria-disabled:opacity-40";
 
   return (
-    <section aria-labelledby="work-title" className="band bg-band">
+    <section aria-labelledby="work-title">
       <div className="shell flex flex-col gap-4 pt-10 pb-8">
         <div className="flex min-h-13 flex-wrap items-center justify-between gap-4 max-md:flex-col">
           <SectionHeading id="work-title">Selected work</SectionHeading>

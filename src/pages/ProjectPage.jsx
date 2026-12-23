@@ -14,6 +14,7 @@ import Breadcrumb from "../components/Breadcrumb";
 import ButtonLink from "../components/ButtonLink";
 import Footer from "../components/Footer";
 import PageHeader from "../components/PageHeader";
+import Reveal from "../components/Reveal";
 import SectionHeading from "../components/SectionHeader";
 import TechBadges from "../components/TechBadges";
 import Todo from "../components/Todo";
@@ -33,14 +34,14 @@ const isReady = ({ text, answer }) =>
 // Heading on the left, content on the right
 function SplitSection({ title, icon, children }) {
   return (
-    <section className="shell flex flex-wrap gap-x-10 gap-y-5 py-7">
+    <Reveal as="section" className="shell flex flex-wrap gap-x-10 gap-y-5 py-7">
       <div className="flex-[1_1_16rem]">
         <SectionHeading icon={icon}>{title}</SectionHeading>
       </div>
       <div className="flex min-w-0 flex-[2_1_24rem] flex-col items-start gap-4">
         {children}
       </div>
-    </section>
+    </Reveal>
   );
 }
 
@@ -100,47 +101,56 @@ export default function ProjectPage() {
           aria-label="Overview"
           className="shell flex flex-col gap-6 pt-10 pb-10"
         >
-          <TechBadges names={project.tech} className="max-md:justify-center" />
+          <Reveal>
+            <TechBadges
+              names={project.tech}
+              className="max-md:justify-center"
+            />
+          </Reveal>
           {project.youtubeId && (
-            <div className="aspect-video w-full card">
+            <Reveal className="aspect-video w-full card">
               <VideoPlayer
                 youtubeId={project.youtubeId}
                 title={`${project.title} demo`}
                 thumbnail={project.poster}
               />
-            </div>
+            </Reveal>
           )}
-          <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-6 max-md:text-center">
+          <Reveal
+            as="dl"
+            className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-6 max-md:text-center"
+          >
             {facts.map(({ label, text, todo }) => (
               <div key={label} className="flex flex-col gap-1">
                 <dt className="text-accent">{label}</dt>
                 <dd className="text-lg">{text || <Todo>{todo}</Todo>}</dd>
               </div>
             ))}
-          </dl>
+          </Reveal>
         </section>
 
         <div className="band bg-band">
           <div className="shell grid gap-6 py-10 md:grid-cols-2">
-            <section className={cardClass}>
+            <Reveal as="section" className={cardClass}>
               <SectionHeading icon={CircleAlert}>The problem</SectionHeading>
               {project.problem.map((paragraph) => (
                 <p key={paragraph} className="max-w-[60ch] text-lg">
                   {paragraph}
                 </p>
               ))}
-            </section>
+            </Reveal>
             {project.solution && (
-              <section className={cardClass}>
+              <Reveal as="section" delay={100} className={cardClass}>
                 <SectionHeading icon={Lightbulb}>The solution</SectionHeading>
                 {project.solution.map((paragraph) => (
                   <p key={paragraph} className="max-w-[60ch] text-lg">
                     {paragraph}
                   </p>
                 ))}
-              </section>
+              </Reveal>
             )}
-            <section
+            <Reveal
+              as="section"
               className={`${cardClass} ${project.solution ? "md:col-span-2" : ""}`}
             >
               <SectionHeading icon={TrendingUp}>The result</SectionHeading>
@@ -157,25 +167,29 @@ export default function ProjectPage() {
                   <Todo>{project.resultsTodo}</Todo>
                 </p>
               )}
-            </section>
+            </Reveal>
           </div>
         </div>
 
         <div className="pt-3">
           {project.steps && (
             <section className="shell flex flex-col gap-5 py-7">
-              <SectionHeading icon={Settings}>How it works</SectionHeading>
+              <Reveal>
+                <SectionHeading icon={Settings}>How it works</SectionHeading>
+              </Reveal>
               <ol className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-5">
                 {project.steps.map(({ title, text }, i) => (
-                  <li
+                  <Reveal
+                    as="li"
                     key={title}
+                    delay={i * 100}
                     className="flex flex-col card-outline glow-corner gap-2 p-6 max-md:text-center"
                   >
                     <h3 className="text-[1.3125rem]">
                       {i + 1}. {title}
                     </h3>
                     <p>{text}</p>
-                  </li>
+                  </Reveal>
                 ))}
               </ol>
             </section>
@@ -208,12 +222,12 @@ export default function ProjectPage() {
           ))}
 
           <nav aria-label="More projects" className="shell py-7">
-            <div className="flex flex-wrap justify-between gap-6 border-t border-rule pt-7">
+            <Reveal className="flex flex-wrap justify-between gap-6 border-t border-rule pt-7">
               {previous && (
                 <PagerLink project={previous} direction="Previous" />
               )}
               {next && <PagerLink project={next} direction="Next" />}
-            </div>
+            </Reveal>
           </nav>
         </div>
       </main>

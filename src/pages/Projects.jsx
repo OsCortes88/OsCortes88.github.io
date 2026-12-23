@@ -2,6 +2,7 @@ import { useState } from "react";
 import Footer from "../components/Footer";
 import FunProject from "../components/FunProject";
 import LetsConnect from "../components/LetsConnect";
+import Reveal from "../components/Reveal";
 import SectionHeading from "../components/SectionHeader";
 import WorkCarousel from "../components/WorkCarousel";
 import { funProjects, selectedWork } from "../data/projects";
@@ -84,22 +85,29 @@ export default function Projects() {
           </div>
         </div>
 
-        {/* The key starts the row over at the first card on every filter */}
-        <WorkCarousel key={language} projects={work} />
+        {/* The key starts the row over at the first card on every filter. Reveal
+            stays outside it, so filtering doesn't replay the fade. */}
+        <div className="band bg-band">
+          <Reveal>
+            <WorkCarousel key={language} projects={work} />
+          </Reveal>
+        </div>
 
         <section
           aria-labelledby="fun-title"
           className="shell flex flex-col gap-5 pt-10 pb-7"
         >
-          <div className="flex flex-col gap-2.5 max-md:text-center">
+          <Reveal className="flex flex-col gap-2.5 max-md:text-center">
             <SectionHeading id="fun-title">Just for fun</SectionHeading>
             <p className="text-lg">
               Games and small experiments. Open one to see more.
             </p>
-          </div>
+          </Reveal>
           <div className="border-t border-rule">
             {funProjects.map((project) => (
-              <FunProject key={project.title} {...project} />
+              <Reveal key={project.title}>
+                <FunProject {...project} />
+              </Reveal>
             ))}
           </div>
         </section>

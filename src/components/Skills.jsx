@@ -1,4 +1,5 @@
 import { groups } from "../data/skills";
+import Reveal from "./Reveal";
 import TechBadges from "./TechBadges";
 
 // One card per group. Cards share a row while each has at least 18rem, then
@@ -6,9 +7,10 @@ import TechBadges from "./TechBadges";
 export default function Skills() {
   return (
     <div className="flex flex-wrap gap-5">
-      {groups.map(({ title, icon: Icon, badges }) => (
-        <div
+      {groups.map(({ title, icon: Icon, badges }, i) => (
+        <Reveal
           key={title}
+          delay={i * 100}
           className="flex min-w-0 flex-[1_1_18rem] flex-col card-outline glow-corner gap-4 p-6"
         >
           <h3 className="flex items-center gap-2.5 text-[1.3125rem] max-md:justify-center">
@@ -23,7 +25,7 @@ export default function Skills() {
             names={badges.map((badge) => badge.name)}
             className="max-md:justify-center"
           />
-        </div>
+        </Reveal>
       ))}
     </div>
   );

@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { featuredProjects } from "../data/featuredProjects";
 import ButtonLink from "./ButtonLink";
+import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeader";
 
 const total = featuredProjects.length;
@@ -115,7 +116,7 @@ export default function ProjectCarousel() {
       aria-labelledby="projects-title"
       className="band bg-band"
     >
-      <div className="shell flex flex-col gap-4 pt-10 pb-8">
+      <Reveal className="shell flex flex-col gap-4 pt-10 pb-8">
         <div className="flex flex-wrap items-center justify-between gap-4 max-md:flex-col">
           <SectionHeading id="projects-title">Featured projects</SectionHeading>
           <div className="flex items-center gap-3.5">
@@ -180,7 +181,7 @@ export default function ProjectCarousel() {
             See all projects
           </Link>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
