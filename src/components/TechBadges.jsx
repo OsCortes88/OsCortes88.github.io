@@ -1,7 +1,10 @@
-import { groups } from "../data/skills";
+import { groups, projectOnlyBadges } from "../data/skills";
 import { badgeUrl } from "../utils/badgeUrl";
 
-const allBadges = groups.flatMap((group) => group.badges);
+const allBadges = [
+  ...groups.flatMap((group) => group.badges),
+  ...projectOnlyBadges,
+];
 
 // Row of badges looked up by name, e.g. <TechBadges names={["React"]} />
 export default function TechBadges({ names, className = "" }) {

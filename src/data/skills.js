@@ -142,3 +142,20 @@ export const groups = [
     ],
   },
 ];
+
+// Badges for project tech that isn't in the Skills section on Home
+export const projectOnlyBadges = [
+  {
+    name: "Python",
+    logo: "python",
+    logoColor: "white",
+    labelColor: "3776AB",
+  },
+  { name: "Flask", logo: "flask", logoColor: "white", labelColor: "000000" },
+  {
+    name: "C++",
+    logo: "cplusplus",
+    logoColor: "white",
+    labelColor: "00599C",
+  },
+];
