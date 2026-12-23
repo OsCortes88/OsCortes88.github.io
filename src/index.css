@@ -1,12 +1,5 @@
 @import "tailwindcss";
 
-:root {
-  --brand-blue: #2fc8fc;
-  --brand-purple: #5219b0;
-  --brand-red: #cb0f46;
-  --brand-charcoal: #0b0b0c;
-}
-
 @font-face {
   font-family: "Audiowide";
   src: url("/src/assets/fonts/Audiowide-Regular.ttf") format("truetype");
@@ -15,15 +8,182 @@
   font-display: swap;
 }
 
-html,
-body {
-  overflow-x: hidden;
+/* COLORS: the site is dark only. Change every color here. */
+:root {
+  color-scheme: dark;
+  --page: #0e1a26; /* page background and project cards */
+  --ink: #e9ecee;
+  --nav: #08111b; /* nav bar and footer */
+  --panel: rgb(8 17 27 / 0.74); /* see-through card over the aurora */
+  --night-top: #08111b; /* sky behind the aurora, top to bottom */
+  --night-bottom: #0c4859;
+  --ridge: #17324a; /* back mountains and skill cards */
+  --band: #12283c; /* featured projects */
+  --band-teal: #0a4a4d; /* let's connect card */
+  --band-button: #e9ecee;
+  --accent: #fd9950;
+  --on-accent: #1f2124;
+  --rule: #34495c;
+  --bar-before: #8a99a8;
+  --bar-after: #12baa9;
+  --focus: #e9ecee;
+
+  /* Aurora ribbons, left to right */
+  --aurora-1: #00a356;
+  --aurora-2: #74f489;
+  --aurora-3: #2fe0cc;
+  --aurora-4: #4a7fc0;
+  --stars: rgb(255 255 255 / 0.75);
+
+  /* Old colors, still used by Projects and the project pages */
+  --brand-blue: #2fc8fc;
+  --brand-purple: #5219b0;
+  --brand-red: #cb0f46;
+  --brand-charcoal: #0b0b0c;
 }
 
-body {
-  font-family: "Audiowide", sans-serif;
-  background: black;
-  color: rgb(255, 255, 255);
+/* Turns the colors above into Tailwind classes: bg-page, text-ink, bg-band...
+   "inline" makes each class read the variable where it is used. */
+@theme inline {
+  --font-sans: "Audiowide", ui-sans-serif, system-ui, sans-serif;
+  --color-page: var(--page);
+  --color-ink: var(--ink);
+  --color-nav: var(--nav);
+  --color-panel: var(--panel);
+  --color-ridge: var(--ridge);
+  --color-band: var(--band);
+  --color-band-teal: var(--band-teal);
+  --color-band-button: var(--band-button);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-rule: var(--rule);
+  --color-bar-before: var(--bar-before);
+  --color-bar-after: var(--bar-after);
+  --radius-button: 0.75rem;
+  --radius-card: 1.25rem;
+}
+
+/* Page width and side padding shared by every section */
+@utility shell {
+  width: 100%;
+  max-width: 70rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* Sky behind the hero, with a few stars */
+@utility night-sky {
+  background:
+    radial-gradient(circle at 12% 18%, var(--stars) 1px, transparent 2px),
+    radial-gradient(circle at 27% 41%, var(--stars) 1px, transparent 1.5px),
+    radial-gradient(circle at 44% 9%, var(--stars) 1px, transparent 2px),
+    radial-gradient(circle at 58% 30%, var(--stars) 1px, transparent 1.5px),
+    radial-gradient(circle at 71% 12%, var(--stars) 1px, transparent 2px),
+    radial-gradient(circle at 83% 37%, var(--stars) 1px, transparent 1.5px),
+    radial-gradient(circle at 93% 21%, var(--stars) 1px, transparent 2px),
+    radial-gradient(circle at 6% 55%, var(--stars) 1px, transparent 1.5px),
+    linear-gradient(var(--night-top), var(--night-bottom));
+}
+
+@utility aurora {
+  filter: blur(10px);
+  mask-image: linear-gradient(transparent, black 30%);
+  opacity: 0.95;
+}
+
+/* Rounded corners and a soft edge glow */
+@utility card {
+  border-radius: var(--radius-card);
+  box-shadow: 0 2px 14px rgb(255 255 255 / 0.22);
+}
+
+/* Same corners with a crisp line in place of the glow */
+@utility card-outline {
+  border: 2px solid color-mix(in srgb, var(--ink) 35%, transparent);
+  border-radius: var(--radius-card);
+}
+
+/* White text for the solid dark sections. Add bg-band or bg-band-teal. */
+@utility band {
+  --focus: #ffffff;
+  color: #ffffff;
+}
+
+/* Button hover: a layer of color that grows from the middle to both sides.
+   Orange by default. Set --fill and --fill-text to use other colors. */
+@utility fill-center {
+  --fill: var(--accent);
+  --fill-text: var(--on-accent);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    color 250ms ease-out,
+    border-color 250ms ease-out;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--fill);
+    transform: scaleX(0);
+    transition: transform 250ms ease-out;
+  }
+
+  &:focus-visible {
+    border-color: var(--fill);
+    color: var(--fill-text);
+  }
+  &:focus-visible::before {
+    transform: scaleX(1);
+  }
+
+  /* Phones have no hover, and would leave the color stuck after a tap */
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--fill);
+      color: var(--fill-text);
+    }
+    &:hover::before {
+      transform: scaleX(1);
+    }
+  }
+}
+
+/* For the orange button, which needs a different color to fill with */
+@utility fill-center-ink {
+  --fill: var(--ink);
+  --fill-text: var(--page);
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    /* Audiowide has one weight. Without this, browsers fake a blurry bold. */
+    font-synthesis-weight: none;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
 }
 
 .tm-home-box-2-link {
@@ -47,25 +207,6 @@ body {
 .tm-home-box-2-link:focus img {
   filter: brightness(0) saturate(100%) invert(62%) sepia(83%) saturate(747%)
     hue-rotate(169deg) brightness(96%) contrast(95%);
-}
-
-.skills-group {
-  margin-bottom: 1.5rem;
-}
-
-.skills-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.skills-badges img {
-  display: block;
-  height: 28px;
-  width: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
