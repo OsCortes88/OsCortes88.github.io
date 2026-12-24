@@ -30,12 +30,13 @@ export default function NavBar() {
   return (
     <header onKeyDown={closeOnEscape} className="relative z-40 bg-nav text-ink">
       <div className="shell flex items-center gap-x-3 py-3.5 md:gap-x-6">
-        <Link
-          to="/"
-          onClick={close}
-          className="mr-auto inline-flex min-h-11 items-center text-[clamp(0.9375rem,4.3vw,1.25rem)]/tight font-semibold tracking-tight underline-offset-4 hover:underline"
-        >
-          Oswaldo Cortes-Tinoco
+        <Link to="/" onClick={close} className="mr-auto -ml-1.5 shrink-0">
+          <img
+            src="/img/icons/logo.svg"
+            alt="Oswaldo Cortes-Tinoco"
+            width={48}
+            height={48}
+          />
         </Link>
 
         <button
