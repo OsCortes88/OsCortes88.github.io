@@ -6,9 +6,9 @@
 export const selectedWork = [
   {
     title: "Trackly",
-    headline: "Cut asset uploads from up to 30 minutes to about 5",
+    headline: "Cut multi-asset uploads from up to 30 minutes to about 5",
     summary:
-      "A CSV import for the app Digital NEST uses to track equipment across 5 centers.",
+      "The fix: A CSV import for the app Digital NEST uses to track equipment across 5 centers.",
     languages: ["TypeScript"],
     tech: ["TypeScript", "React", "Tailwind CSS"],
     link: "/projects/trackly",
@@ -18,9 +18,10 @@ export const selectedWork = [
   {
     title: "Connect",
     // \u2060 keeps "warm-up" from splitting across two lines
-    headline: "Gives instructors a class warm-\u2060up in less planning time",
-    summary:
+    headline:
       "An AI tool that suggests activities to fit the topic, the focus and the time.",
+    summary:
+      "Gives instructors a class warm-\u2060up, requiring less planning time.",
     languages: ["TypeScript"],
     tech: ["TypeScript", "React", "Cloudflare Workers"],
     link: "/projects/connect",
@@ -29,9 +30,10 @@ export const selectedWork = [
   },
   {
     title: "LIBSC Better Maps",
-    headline: "Mapped battery production facilities with a national lab",
+    headline:
+      "Senior capstone at CSUMB with the National Renewable Energy Laboratory (NREL).",
     summary:
-      "Senior capstone at CSUMB with the National Renewable Energy Laboratory. Filter by state, product, status and capacity.",
+      "Mapped Lithium-ion battery supply chain facilities. Filter by state, product, status and capacity.",
     languages: ["JavaScript"],
     tech: ["JavaScript", "Node.js"],
     link: "https://github.com/OsCortes88/LIBSC-Better-Maps",
@@ -40,7 +42,7 @@ export const selectedWork = [
   },
   {
     title: "Mixify",
-    headline: "Turns new Spotify releases into a shared playlist",
+    headline: "Ever wanted a simple and seamless music brwosing experience?",
     summary:
       "Search songs, preview them and add finds to a community playlist.",
     languages: ["JavaScript"],

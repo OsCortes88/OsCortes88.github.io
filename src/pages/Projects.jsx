@@ -73,8 +73,9 @@ export default function Projects() {
             <div className="flex max-w-2xl flex-col card gap-5 bg-panel p-[clamp(1.5rem,4vw,2.75rem)] max-md:text-center">
               <h1 className="text-[clamp(2.125rem,5vw,3.75rem)]">Projects</h1>
               <p className="max-w-[60ch] text-xl/relaxed">
-                Start with the work I’d talk about in an interview. The games
-                and experiments are below.
+                From practical web apps and websites to terminal games made to
+                pass the time, click around to explore my client-ready builds
+                and coding experiments.
               </p>
               <LanguageFilter
                 language={language}

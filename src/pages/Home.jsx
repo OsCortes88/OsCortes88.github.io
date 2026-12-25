@@ -29,12 +29,10 @@ function Hero() {
       {/* wrap-reverse puts the photo above the card on small screens */}
       <section className="shell relative flex flex-wrap-reverse items-center gap-x-14 gap-y-8 pt-12 pb-[clamp(4rem,9vw,8rem)]">
         <div className="flex min-w-0 flex-[999_1_27.5rem] flex-col card gap-6 bg-panel p-[clamp(1.5rem,4vw,2.75rem)] max-md:text-center">
-          <h1 className="text-[clamp(2.125rem,5vw,3.75rem)]">
-            I build web apps that give people their time back.
-          </h1>
+          <h1 className="text-[clamp(2.125rem,5vw,3.75rem)]">Oswaldo Cortes</h1>
+          <p className="max-w-[60ch] text-xl/relaxed">Software Engineer</p>
           <p className="max-w-[60ch] text-xl/relaxed">
-            Software engineer - I work in React and TypeScript at
-            Digital NEST, and interned at Uber.
+            Building solid and simple systems.
           </p>
           <div className="flex flex-wrap gap-x-4 gap-y-3 max-md:justify-center">
             <ButtonLink to="#projects">See projects</ButtonLink>

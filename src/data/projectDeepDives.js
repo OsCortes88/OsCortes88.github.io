@@ -32,7 +32,7 @@ export const projectDeepDives = [
     youtubeId: "bFzD2TDcFJk",
     poster: "/img/projects/connect-form.webp",
     facts: [
-      { label: "My role", text: "Frontend and saved history" },
+      { label: "My role", text: "Full Stack Developer" },
       { label: "Team", text: "3 members" },
       { label: "Date", text: "September 2026" },
     ],
@@ -95,7 +95,7 @@ export const projectDeepDives = [
       "Staff had to create a separate entry for every asset. With computers, cameras and monitors to log across 5 centers, that added up fast.",
     ],
     solution: [
-      "A step-by-step import wizard: upload the CSV, map columns to asset properties, validate the data, and import straight into the database."
+      "A step-by-step import wizard: upload the CSV, map columns to asset properties, validate the data, and import straight into the database.",
     ],
     bars: [
       { label: "Adding assets one by one", value: "up to 30 min", minutes: 30 },
