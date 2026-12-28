@@ -79,6 +79,20 @@ export default function Home() {
         <ProjectCarousel />
 
         <div className="py-3">
+          <section id="about" className={sectionClass}>
+            <Reveal>
+              <SectionHeading>About</SectionHeading>
+              <p className="py-4 max-w-[65ch] leading-relaxed text-slate-200">
+                I work at Digital NEST focused on full stack development. My
+                curiosity has led to some amazing opportunities: interning at
+                Uber, and contributing to a bulk-import feature for an asset
+                manager app this past summer. Right now I'm learning WordPress
+                on the side. I'm looking for a team where I can keep growing as
+                an engineer while making a positive social impact.
+              </p>
+            </Reveal>
+          </section>
+
           <section id="experience" className={sectionClass}>
             <Reveal>
               <SectionHeading>Experience</SectionHeading>
