@@ -1,62 +1,46 @@
-import Reveal from "./Reveal";
+import { footerGroups } from "../data/footerLinks";
+import SmartLink from "./SmartLink";
 
+// Same background as the nav bar, so the page starts and ends the same way.
 export default function Footer() {
   return (
-    <footer className="p-10 bg-black text-white border-t border-t-zinc-700">
-      <Reveal>
-        <div className="flex flex-col items-center gap-10">
-          <h2 className="text-3xl sm:text-4xl">Let's Connect!</h2>
-          <div className="flex flex-col md:flex-row gap-10">
-            {/* Contacts */}
-            <div className="flex flex-col gap-4 items-center">
-              <h3 className="text-2xl sm:text-3xl">Contacts</h3>
-              <a
-                className="flex items-center gap-2"
-                href="mailto:oswaldoct2021@outlook.com"
-              >
-                <img src="/img/icons/email.svg" alt="" className="w-5" />
-                <p className="hover:text-yellow-200">
-                  oswaldoct2021@outlook.com
-                </p>
-              </a>
-            </div>
-
-            {/* Socials */}
-            <div className="flex flex-col gap-4 items-center">
-              <h3 className="text-2xl sm:text-3xl">Socials</h3>
-              <div className="flex gap-5">
-                <a
-                  href="https://github.com/OsCortes88"
-                  aria-label="GitHub profile (opens in a new tab)"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:scale-115"
-                >
-                  <img
-                    src="/img/icons/github.svg"
-                    alt=""
-                    className="w-8 filter invert brightness-0"
-                  />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/oswaldo-cortes/"
-                  aria-label="LinkedIn profile (opens in a new tab)"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:scale-115"
-                >
-                  <img src="/img/icons/linkedin.svg" alt="" className="w-8" />
-                </a>
-              </div>
-            </div>
-
-            {/* Logo */}
-            <img className="h-20 w-auto" src="/img/icons/initials.png" alt="" />
+    <footer className="bg-nav text-ink">
+      <nav
+        aria-label="Footer"
+        className="shell grid gap-x-8 gap-y-7 py-10 max-md:text-center md:grid-cols-3"
+      >
+        {footerGroups.map(({ title, icon: Icon, links }) => (
+          <div key={title} className="flex flex-col gap-2">
+            <h2 className="flex items-center gap-2.5 text-[1.3125rem] max-md:justify-center">
+              <Icon
+                size={24}
+                aria-hidden="true"
+                className="shrink-0 text-accent"
+              />
+              {title}
+            </h2>
+            {/* On wide screens the links line up with the title, past the icon */}
+            <ul className="flex flex-col max-md:items-center md:pl-8.5">
+              {links.map(({ to, label }) => (
+                <li key={label}>
+                  <SmartLink
+                    to={to}
+                    className="inline-flex min-h-11 items-center underline-offset-4 transition-colors hover:text-accent hover:underline"
+                  >
+                    {label}
+                  </SmartLink>
+                </li>
+              ))}
+            </ul>
           </div>
-          {/* Copyright */}
-          <p className="text-center">Copyright © 2026 Oswaldo Cortes-Tinoco</p>
-        </div>
-      </Reveal>
+        ))}
+      </nav>
+
+      <div className="shell">
+        <p className="border-t border-rule py-6 text-center text-base text-balance">
+          Copyright © {new Date().getFullYear()} Oswaldo Cortes-Tinoco
+        </p>
+      </div>
     </footer>
   );
 }

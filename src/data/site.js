@@ -7,7 +7,7 @@ export const SITE_URL = "https://oscortes88.github.io";
 export const pages = [
   {
     path: "/",
-    title: "Oswaldo Cortes-Tinoco | Software Engineer in Salinas, CA",
+    title: "Oswaldo Cortes-Tinoco | Software Engineer",
     description:
       "Full stack software engineer building React and TypeScript web apps. See projects, experience and contact details.",
   },
@@ -16,6 +16,12 @@ export const pages = [
     title: "Projects | Oswaldo Cortes-Tinoco",
     description:
       "Web apps and programs by Oswaldo Cortes-Tinoco, including Connect, Trackly and Mixify.",
+  },
+  {
+    path: "/resume",
+    title: "Resume | Oswaldo Cortes-Tinoco",
+    description:
+      "Resume of Oswaldo Cortes-Tinoco, a software engineer who works in React and TypeScript.",
   },
   ...projectDeepDives.map(({ slug, pageTitle, pageDescription }) => ({
     path: `/projects/${slug}`,

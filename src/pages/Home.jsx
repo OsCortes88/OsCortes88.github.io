@@ -1,142 +1,144 @@
-import { ExternalLink, MapPin } from "lucide-react";
-import { Link } from "react-router-dom";
+import Aurora from "../components/Aurora";
+import ButtonLink from "../components/ButtonLink";
 import ExperienceCard from "../components/ExperienceCard";
 import Footer from "../components/Footer";
-import ProjectCard from "../components/ProjectCard";
+import LetsConnect from "../components/LetsConnect";
+import Mountains from "../components/Mountains";
+import ProjectCarousel from "../components/ProjectCarousel";
 import Reveal from "../components/Reveal";
 import SectionHeading from "../components/SectionHeader";
 import Skills from "../components/Skills";
+import Todo from "../components/Todo";
 import { experience } from "../data/experience";
-import { featuredProjects } from "../data/projects";
-import { SLIDE_FROM } from "../data/slideDirections";
+import { RESUME_URL } from "../data/links";
+import { workWithMe } from "../data/workWithMe";
+
+const sectionClass = "shell flex flex-col gap-5 py-7";
+
+// Columns still waiting for content only show in `npm run dev`
+const workColumns = workWithMe.filter(
+  ({ paragraphs }) => paragraphs.length > 0 || import.meta.env.DEV,
+);
+
+function Hero() {
+  return (
+    <div className="night-sky relative overflow-hidden">
+      <Aurora />
+      <Mountains />
+
+      {/* wrap-reverse puts the photo above the card on small screens */}
+      <section className="shell relative pt-12 pb-[clamp(4rem,9vw,8rem)]">
+        <div className="card bg-panel p-[clamp(1.5rem,4vw,2.75rem)] flex flex-col items-center gap-6 text-center md:flex-row md:items-center md:justify-between md:gap-12 md:text-left">
+          {/* Left / Text Column */}
+          <div className="flex min-w-0 flex-1 flex-col gap-6 max-md:items-center">
+            <h1 className="text-[clamp(2.125rem,5vw,3.75rem)]">
+              Oswaldo Cortes Tinoco
+            </h1>
+
+            {/* Mobile Portrait: sits directly under your name inside the card */}
+            <img
+              src="/img/profile.webp"
+              alt="Oswaldo Cortes-Tinoco"
+              width={720}
+              height={720}
+              className="aspect-square w-[clamp(10.625rem,45vw,15rem)] rounded-card object-cover md:hidden"
+            />
+
+            <p className="max-w-[60ch] text-xl/relaxed">Software Engineer</p>
+            <p className="max-w-[60ch] text-xl/relaxed">
+              Building solid and simple systems.
+            </p>
+
+            <div className="flex flex-wrap gap-x-4 gap-y-3 max-md:justify-center">
+              <ButtonLink to="#projects">See projects</ButtonLink>
+              <ButtonLink to={RESUME_URL} variant="outline">
+                View resume
+              </ButtonLink>
+            </div>
+          </div>
+
+          {/* Desktop Portrait: sits cleanly on the right side inside the card */}
+          <img
+            src="/img/profile.webp"
+            alt="Oswaldo Cortes-Tinoco"
+            width={720}
+            height={720}
+            className="hidden aspect-square w-[clamp(13rem,24vw,18.125rem)] shrink-0 rounded-card object-cover md:block"
+          />
+        </div>
+      </section>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
     <>
-      {/* Page Banner */}
+      <main>
+        <Hero />
+        <ProjectCarousel />
 
-      <header>
-        <div className="flex flex-col justify-center items-center relative bg-[url('/img/backgrounds/blue2.jpg')] bg-cover bg-center min-h-[60vh] md:min-h-[75vh] w-full">
-          <div className="absolute inset-0 bg-black/40"></div>
-          <Reveal direction={SLIDE_FROM.right}>
-            <div className="flex flex-col gap-5 relative z-10 p-8 justify-center items-center text-white">
-              <img
-                src="/img/profile.JPG"
-                alt="Oswaldo Cortes-Tinoco"
-                className="rounded-full h-45 w-auto"
-              />
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center">
-                Oswaldo Cortes-Tinoco
-              </h1>
-              <p className="text-sm sm:text-base">Software Engineer</p>
-              <div className="flex">
-                <MapPin />
-                <p className="text-sm sm:text-base">Salinas, CA</p>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </header>
-
-      <main className="flex flex-col items-center mx-4 sm:mx-10 md:mx-24 lg:mx-48 pb-10 ">
-        {/* ABOUT SECTION */}
-        <Reveal>
-          <section
-            id="about"
-            className="flex flex-col items-center justify-center"
-          >
-            <div className="flex items-center justify-center my-8 w-full">
-              <div className="grow border-t border-(--brand-red)"></div>
-
-              <h2 className="px-4 sm:px-10 md:px-20 text-xl sm:text-2xl md:text-3xl uppercase text-center">
-                About Me
-              </h2>
-              <div className="grow border-t border-(--brand-purple)"></div>
-            </div>
-
-            <p className="text-sm sm:text-base leading-relaxed">
-              I work at Digital NEST focused on full stack development. My
-              curiosity has led to some amazing opportunities: interning at
-              Uber, and contributing to a bulk-import feature for an asset
-              manager app this past summer. Right now I'm learning WordPress on
-              the side. I'm looking for a team where I can keep growing as an
-              engineer while making a positive social impact.
-            </p>
-            <br />
+        <div className="py-3">
+          <section id="about" className={sectionClass}>
+            <Reveal>
+              <SectionHeading>About</SectionHeading>
+              <p className="py-4 max-w-[65ch] leading-relaxed text-slate-200">
+                I work at Digital NEST focused on full stack development. My
+                curiosity has led to some amazing opportunities: interning at
+                Uber, and contributing to a bulk-import feature for an asset
+                manager app this past summer. Right now I'm learning WordPress
+                on the side. I'm looking for a team where I can keep growing as
+                an engineer while making a positive social impact.
+              </p>
+            </Reveal>
           </section>
-        </Reveal>
 
-        <Reveal className="w-full ">
-          <SectionHeading
-            leftColor="border-(--brand-purple)"
-            rightColor="border-(--brand-red)"
-          >
-            Featured Projects
-          </SectionHeading>
-          <Link
-            to="/projects"
-            className="flex tm-home-box-2-link gap-2 justify-center items-center my-8"
-          >
-            View Projects
-          </Link>
-        </Reveal>
+          <section id="experience" className={sectionClass}>
+            <Reveal>
+              <SectionHeading>Experience</SectionHeading>
+            </Reveal>
+            {experience.map((job) => (
+              <Reveal key={job.company}>
+                <ExperienceCard {...job} />
+              </Reveal>
+            ))}
+          </section>
 
-        <Reveal>
-          <section
-            id="featured-projects"
-            className="mb-8 md:-mx-14 lg:-mx-10"
-          >
-            <div className="flex flex-col items-center md:flex-row md:flex-wrap md:items-stretch md:justify-center gap-10">
-              {featuredProjects.map((project) => (
-                <Reveal key={project.title} direction={SLIDE_FROM.right}>
-                  <ProjectCard {...project} />
+          <section id="skills" className={sectionClass}>
+            <Reveal>
+              <SectionHeading>Skills</SectionHeading>
+            </Reveal>
+            <Skills />
+          </section>
+
+          <section id="work-with-me" className={sectionClass}>
+            <Reveal>
+              <SectionHeading>Work with me</SectionHeading>
+            </Reveal>
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,17.5rem),1fr))] gap-8">
+              {workColumns.map(({ title, paragraphs, todo }, i) => (
+                <Reveal
+                  key={title}
+                  delay={i * 100}
+                  className="flex flex-col items-start gap-3.5 max-md:items-center max-md:text-center"
+                >
+                  <h3 className="text-[1.3125rem]">{title}</h3>
+                  {paragraphs.map((paragraph) => (
+                    <p
+                      key={paragraph}
+                      className="max-w-[60ch] text-lg text-slate-300"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                  {todo && <Todo>{todo}</Todo>}
                 </Reveal>
               ))}
             </div>
           </section>
-        </Reveal>
+        </div>
 
-        <Reveal className="w-full">
-          <SectionHeading>Skills</SectionHeading>
-        </Reveal>
-
-        <Reveal className="w-full" direction={SLIDE_FROM.right}>
-          <section
-            id="skills"
-            className="flex flex-col items-center justify-center w-full"
-          >
-            <Skills />
-          </section>
-        </Reveal>
-
-        <Reveal className="w-full">
-          <SectionHeading
-            leftColor="border-(--brand-purple)"
-            rightColor="border-(--brand-red)"
-          >
-            Experience
-          </SectionHeading>
-        </Reveal>
-
-        <Reveal className="w-full" direction={SLIDE_FROM.right}>
-          <section
-            id="experience"
-            className="flex flex-col gap-8 items-center justify-center w-full"
-          >
-            {experience.map((job) => (
-              <ExperienceCard key={job.company} {...job} />
-            ))}
-            <a
-              href="https://docs.google.com/document/d/1ot_hIcSndYVe4vVYqQdZgg8NTJPuTOY_PhlAhl9MUIo/edit?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex tm-home-box-2-link gap-2 justify-center items-center"
-            >
-              View Resume
-              <ExternalLink />
-            </a>
-          </section>
-        </Reveal>
+        <LetsConnect />
       </main>
 
       <Footer />

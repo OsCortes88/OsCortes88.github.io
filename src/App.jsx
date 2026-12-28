@@ -1,4 +1,9 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Outlet,
+  Route,
+  Routes,
+} from "react-router-dom";
 import NavBar from "./components/NavBar";
 import PageTitle from "./components/PageTitle";
 import ScrollToTop from "./components/ScrollToTop";
@@ -6,6 +11,7 @@ import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
 import ProjectPage from "./pages/ProjectPage";
 import Projects from "./pages/Projects";
+import Resume from "./pages/Resume";
 
 function App() {
   return (
@@ -25,8 +31,17 @@ function App() {
         <PageTitle />
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/projects/:slug" element={<ProjectPage />} />
+          <Route
+            element={
+              <div className="flow-root">
+                <Outlet />
+              </div>
+            }
+          >
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/projects/:slug" element={<ProjectPage />} />
+            <Route path="/resume" element={<Resume />} />
+          </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
