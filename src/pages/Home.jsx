@@ -27,27 +27,45 @@ function Hero() {
       <Mountains />
 
       {/* wrap-reverse puts the photo above the card on small screens */}
-      <section className="shell relative flex flex-wrap-reverse items-center gap-x-14 gap-y-8 pt-12 pb-[clamp(4rem,9vw,8rem)]">
-        <div className="flex min-w-0 flex-[999_1_27.5rem] flex-col card gap-6 bg-panel p-[clamp(1.5rem,4vw,2.75rem)] max-md:text-center">
-          <h1 className="text-[clamp(2.125rem,5vw,3.75rem)]">Oswaldo Cortes</h1>
-          <p className="max-w-[60ch] text-xl/relaxed">Software Engineer</p>
-          <p className="max-w-[60ch] text-xl/relaxed">
-            Building solid and simple systems.
-          </p>
-          <div className="flex flex-wrap gap-x-4 gap-y-3 max-md:justify-center">
-            <ButtonLink to="#projects">See projects</ButtonLink>
-            <ButtonLink to={RESUME_URL} variant="outline">
-              View resume
-            </ButtonLink>
+      <section className="shell relative pt-12 pb-[clamp(4rem,9vw,8rem)]">
+        <div className="card bg-panel p-[clamp(1.5rem,4vw,2.75rem)] flex flex-col items-center gap-6 text-center md:flex-row md:items-center md:justify-between md:gap-12 md:text-left">
+          {/* Left / Text Column */}
+          <div className="flex min-w-0 flex-1 flex-col gap-6 max-md:items-center">
+            <h1 className="text-[clamp(2.125rem,5vw,3.75rem)]">
+              Oswaldo Cortes Tinoco
+            </h1>
+
+            {/* Mobile Portrait: sits directly under your name inside the card */}
+            <img
+              src="/img/profile.webp"
+              alt="Oswaldo Cortes-Tinoco"
+              width={720}
+              height={720}
+              className="aspect-square w-[clamp(10.625rem,45vw,15rem)] rounded-card object-cover md:hidden"
+            />
+
+            <p className="max-w-[60ch] text-xl/relaxed">Software Engineer</p>
+            <p className="max-w-[60ch] text-xl/relaxed">
+              Building solid and simple systems.
+            </p>
+
+            <div className="flex flex-wrap gap-x-4 gap-y-3 max-md:justify-center">
+              <ButtonLink to="#projects">See projects</ButtonLink>
+              <ButtonLink to={RESUME_URL} variant="outline">
+                View resume
+              </ButtonLink>
+            </div>
           </div>
+
+          {/* Desktop Portrait: sits cleanly on the right side inside the card */}
+          <img
+            src="/img/profile.webp"
+            alt="Oswaldo Cortes-Tinoco"
+            width={720}
+            height={720}
+            className="hidden aspect-square w-[clamp(13rem,24vw,18.125rem)] shrink-0 rounded-card object-cover md:block"
+          />
         </div>
-        <img
-          src="/img/profile.webp"
-          alt="Oswaldo Cortes-Tinoco"
-          width={720}
-          height={720}
-          className="aspect-square w-[clamp(10.625rem,25vw,18.125rem)] rounded-card object-cover max-md:mx-auto"
-        />
       </section>
     </div>
   );
@@ -92,7 +110,10 @@ export default function Home() {
                 >
                   <h3 className="text-[1.3125rem]">{title}</h3>
                   {paragraphs.map((paragraph) => (
-                    <p key={paragraph} className="max-w-[60ch] text-lg">
+                    <p
+                      key={paragraph}
+                      className="max-w-[60ch] text-lg text-slate-300"
+                    >
                       {paragraph}
                     </p>
                   ))}

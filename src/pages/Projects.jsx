@@ -59,17 +59,16 @@ export default function Projects() {
     <>
       <main>
         <div className="relative overflow-hidden bg-nav">
-          {/* Decoration only, so the alt text is empty. On phones it sits at
-              the top and fades out behind the card. */}
           <img
             src="/img/backgrounds/ribbons.webp"
             alt=""
             width={2560}
             height={1200}
             fetchPriority="high"
-            className="absolute inset-0 h-full w-full object-cover object-[72%_50%] max-md:h-80 max-md:mask-b-from-60%"
+            className="absolute inset-0 h-full w-full object-cover object-[72%_50%]"
           />
-          <div className="shell relative py-[clamp(2.5rem,6vw,5rem)] max-md:pt-52">
+          {/* Remove max-md:pt-52 below if you want standard even padding on mobile */}
+          <div className="shell relative py-[clamp(2.5rem,6vw,5rem)]">
             <div className="flex max-w-2xl flex-col card gap-5 bg-panel p-[clamp(1.5rem,4vw,2.75rem)] max-md:text-center">
               <h1 className="text-[clamp(2.125rem,5vw,3.75rem)]">Projects</h1>
               <p className="max-w-[60ch] text-xl/relaxed">
@@ -100,7 +99,7 @@ export default function Projects() {
         >
           <Reveal className="flex flex-col gap-2.5 max-md:text-center">
             <SectionHeading id="fun-title">Just for fun</SectionHeading>
-            <p className="text-lg">
+            <p className="text-lg text-slate-200">
               Games and small experiments. Open one to see more.
             </p>
           </Reveal>

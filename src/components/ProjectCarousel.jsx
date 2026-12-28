@@ -15,7 +15,7 @@ function Bars({ bars }) {
     <dl className="flex flex-col gap-4.5">
       {bars.map(({ label, value, minutes }) => (
         <div key={label} className="flex flex-wrap justify-between gap-x-3">
-          <dt className="text-base">{label}</dt>
+          <dt className="text-base text-left">{label}</dt>
           <dd className="text-base font-semibold">{value}</dd>
           <dd aria-hidden="true" className="mt-2 basis-full">
             <div
@@ -46,7 +46,9 @@ function Slide({ project, position, isCurrent }) {
           the empty first and last rows keep the text centered next to it. */}
       <article className="grid flex-1 content-start gap-x-10 gap-y-5 card bg-page text-ink p-[clamp(1.25rem,3vw,2rem)] max-md:text-center md:grid-cols-[1fr_1.15fr] md:grid-rows-[1fr_auto_auto_auto_1fr] md:py-3">
         <div className="flex flex-col gap-3 md:row-start-2">
-          <p className="text-lg font-semibold">{name}</p>
+          <p className="inline-flex w-fit items-center rounded-full border border-white/10 bg-white/10 px-3 py-1 text-xl font-medium max-md:self-center">
+            {name}
+          </p>
           <h3 className="text-[clamp(1.5rem,2.6vw,2rem)]">{headline}</h3>
         </div>
         <img
@@ -55,7 +57,7 @@ function Slide({ project, position, isCurrent }) {
           className="aspect-16/10 w-full rounded-card border border-ink/40 object-cover object-top-left md:col-start-2 md:row-span-5 md:row-start-1 md:self-center"
         />
         <div className="flex flex-col gap-4.5 md:row-start-3">
-          <p className="text-lg">{summary}</p>
+          <p className="text-left">{summary}</p>
           {bars && <Bars bars={bars} />}
         </div>
         <div className="md:row-start-4">
@@ -151,7 +153,7 @@ export default function ProjectCarousel() {
           id="project-slides"
           ref={listRef}
           onScroll={handleScroll}
-          className="relative -mx-4 flex snap-x snap-mandatory overflow-x-auto overflow-y-hidden [scrollbar-width:none]"
+          className="relative -mx-4 flex snap-x snap-mandatory overflow-x-auto overflow-y-hidden scrollbar-none"
         >
           {featuredProjects.map((project, index) => (
             <Slide

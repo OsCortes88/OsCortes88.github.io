@@ -7,8 +7,12 @@ export const featuredProjects = [
     summary:
       "I built the CSV import that lets Digital NEST staff add laptops, cameras and monitors in one go.",
     bars: [
-      { label: "Adding assets one by one", value: "up to 30 min", minutes: 30 },
-      { label: "Bulk CSV import", value: "about 5 min", minutes: 5 },
+      {
+        label: "Adding assets one by one:",
+        value: "up to 30 min",
+        minutes: 30,
+      },
+      { label: "Bulk CSV import:", value: "about 5 min", minutes: 5 },
     ],
     link: "/projects/trackly",
     linkText: "View Trackly",

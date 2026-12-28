@@ -6,22 +6,18 @@ const linkClass =
 
 export default function Breadcrumb({ current }) {
   return (
-    <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center gap-x-2 max-md:justify-center">
-        <li>
-          <Link to="/" className={linkClass}>
-            Home
-          </Link>
-        </li>
-        <li className="inline-flex items-center gap-2">
-          <ChevronRight size={16} aria-hidden="true" />
+    <nav aria-label="Breadcrumb" className="w-full">
+      <ol className="flex items-center justify-start gap-x-2 max-md:justify-center">
+        <li className="inline-flex shrink-0 items-center gap-2">
           <Link to="/projects" className={linkClass}>
             Projects
           </Link>
         </li>
-        <li className="inline-flex items-center gap-2">
-          <ChevronRight size={16} aria-hidden="true" />
-          <span aria-current="page">{current}</span>
+        <li className="flex min-w-0 items-center gap-2">
+          <ChevronRight size={16} className="shrink-0" aria-hidden="true" />
+          <span aria-current="page" className="truncate" title={current}>
+            {current}
+          </span>
         </li>
       </ol>
     </nav>

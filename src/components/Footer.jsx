@@ -2,7 +2,6 @@ import { footerGroups } from "../data/footerLinks";
 import SmartLink from "./SmartLink";
 
 // Same background as the nav bar, so the page starts and ends the same way.
-// Phones show each group's links in a centered row to keep the footer short.
 export default function Footer() {
   return (
     <footer className="bg-nav text-ink">
@@ -21,7 +20,7 @@ export default function Footer() {
               {title}
             </h2>
             {/* On wide screens the links line up with the title, past the icon */}
-            <ul className="flex flex-wrap gap-x-6 max-md:justify-center md:flex-col md:pl-[2.125rem]">
+            <ul className="flex flex-col max-md:items-center md:pl-8.5">
               {links.map(({ to, label }) => (
                 <li key={label}>
                   <SmartLink

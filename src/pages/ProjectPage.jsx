@@ -58,7 +58,6 @@ function PagerLink({ project, direction }) {
         {direction}
         {isNext && <ArrowRight size={18} aria-hidden="true" />}
       </span>
-      <span className="text-xl">{project.title}</span>
     </Link>
   );
 }
@@ -222,9 +221,7 @@ export default function ProjectPage() {
 
           <nav aria-label="More projects" className="shell py-7">
             <Reveal className="flex flex-wrap justify-between gap-6 border-t border-rule pt-7">
-              {previous && (
-                <PagerLink project={previous} direction="Previous" />
-              )}
+              {previous && <PagerLink project={previous} direction="Back" />}
               {next && <PagerLink project={next} direction="Next" />}
             </Reveal>
           </nav>

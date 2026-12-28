@@ -12,9 +12,9 @@ export default function PageHeader({ title, intro, above, children }) {
         width={2560}
         height={1200}
         fetchPriority="high"
-        className="absolute inset-0 h-full w-full object-cover object-[72%_50%] max-md:h-80 max-md:mask-b-from-60%"
+        className="absolute inset-0 h-full w-full object-cover object-[72%_50%]"
       />
-      <div className="shell relative py-[clamp(2.5rem,6vw,5rem)] max-md:pt-52">
+      <div className="shell relative py-[clamp(2.5rem,6vw,5rem)]">
         <div className="flex max-w-2xl flex-col card gap-5 bg-panel p-[clamp(1.5rem,4vw,2.75rem)] max-md:text-center">
           {above}
           <h1 className="text-[clamp(1.875rem,4vw,2.75rem)]">{title}</h1>

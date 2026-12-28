@@ -4,7 +4,7 @@ export const experience = [
   {
     company: "BizzNEST",
     logo: "/img/icons/digital-nest-inc-logo.jpg",
-    dates: "September 2026 - present",
+    dates: "September 2026 - Present",
     role: "Associate Software Engineer",
     points: [
       "Engineered React/TypeScript components and localStorage-backed history and bookmarking for Connect, an AI classroom activity generator, reducing instructors' brainstorming time and accelerating implementation with Claude",
@@ -13,7 +13,7 @@ export const experience = [
   {
     company: "Uber",
     logo: "/img/icons/uber.png",
-    dates: "May 2023 - August 2023",
+    dates: "May - August 2023",
     role: "Backend Software Engineer Intern",
     points: [
       "Contributed to a tooling application in Go that let non-engineering teams schedule promotional app notifications themselves",

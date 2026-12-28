@@ -11,7 +11,7 @@ export default function Skills() {
         <Reveal
           key={title}
           delay={i * 100}
-          className="flex min-w-0 flex-[1_1_18rem] flex-col card-outline glow-corner gap-4 p-6"
+          className="flex min-w-0 flex-[1_1_18rem] flex-col card-outline glow-center gap-4 p-6"
         >
           <h3 className="flex items-center gap-2.5 text-[1.3125rem] max-md:justify-center">
             <Icon

@@ -20,7 +20,7 @@ export default function ExperienceCard({ company, logo, dates, role, points }) {
       <div className="flex min-w-0 flex-[2_1_24rem] flex-col items-start gap-3">
         <p className="text-lg font-semibold">{role}</p>
         {points.length > 0 ? (
-          <ul className="flex max-w-[60ch] list-disc flex-col gap-2.5 pl-5 text-lg">
+          <ul className="flex max-w-[60ch] list-disc flex-col gap-2.5 pl-5 text-base text-slate-300">
             {points.map((point) => (
               <li key={point}>{point}</li>
             ))}

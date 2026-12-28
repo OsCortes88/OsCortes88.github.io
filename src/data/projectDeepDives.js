@@ -98,8 +98,12 @@ export const projectDeepDives = [
       "A step-by-step import wizard: upload the CSV, map columns to asset properties, validate the data, and import straight into the database.",
     ],
     bars: [
-      { label: "Adding assets one by one", value: "up to 30 min", minutes: 30 },
-      { label: "Bulk CSV import", value: "about 5 min", minutes: 5 },
+      {
+        label: "Adding assets one by one:",
+        value: "up to 30 min",
+        minutes: 30,
+      },
+      { label: "Bulk CSV import:", value: "about 5 min", minutes: 5 },
     ],
     results: [],
     steps: [

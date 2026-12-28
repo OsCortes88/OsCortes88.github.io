@@ -15,7 +15,7 @@ export default function Resume() {
       <main>
         <PageHeader
           title="Resume"
-          intro="Software engineer - I build web apps in React and TypeScript."
+          intro="Software Engineer - I build web apps in React and TypeScript."
         >
           <div className="flex flex-wrap gap-x-4 gap-y-3 max-md:justify-center">
             <ButtonLink
@@ -33,7 +33,7 @@ export default function Resume() {
 
         <section aria-label="Resume PDF" className="shell pt-10 pb-7">
           {canShowPdf && (
-            <Reveal className="mx-auto aspect-[8.5/11] max-w-4xl card max-sm:hidden">
+            <Reveal className="mx-auto aspect-8.5/11 max-w-4xl card max-sm:hidden">
               {/* The part after # hides the viewer's toolbar in Chrome and Edge */}
               <iframe
                 src={`${RESUME_PDF}#toolbar=0&view=FitH`}
