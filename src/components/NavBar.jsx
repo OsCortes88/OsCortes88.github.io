@@ -1,7 +1,7 @@
 import { Menu, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { EMAIL_URL } from "../data/links";
+import { CONTACT_URL } from "../data/links";
 import { navLinks } from "../data/navLinks";
 import SmartLink from "./SmartLink";
 
@@ -95,7 +95,7 @@ export default function NavBar() {
               ))}
               <li>
                 <SmartLink
-                  to={EMAIL_URL}
+                  to={CONTACT_URL}
                   onClick={close}
                   className="inline-flex min-h-12 items-center rounded-full bg-accent px-5 font-semibold text-on-accent transition-colors hover:bg-accent-dark"
                 >
