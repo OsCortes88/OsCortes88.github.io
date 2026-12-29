@@ -23,6 +23,12 @@ export const pages = [
     description:
       "Resume of Oswaldo Cortes-Tinoco, a software engineer who works in React and TypeScript.",
   },
+  {
+    path: "/contact",
+    title: "Contact | Oswaldo Cortes-Tinoco",
+    description:
+      "Contact Oswaldo Cortes-Tinoco about software engineering roles or a website for your business.",
+  },
   ...projectDeepDives.map(({ slug, pageTitle, pageDescription }) => ({
     path: `/projects/${slug}`,
     title: pageTitle,

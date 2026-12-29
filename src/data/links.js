@@ -5,5 +5,4 @@ export const GITHUB_URL = "https://github.com/OsCortes88";
 export const RESUME_URL = "/resume";
 // Lives in the public folder. To update it, replace the file and keep the name.
 export const RESUME_PDF = "/resume.pdf";
-// Change this to "/contact" once the contact page exists
-export const CONTACT_URL = "/#contact";
+export const CONTACT_URL = "/contact";
